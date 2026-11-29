@@ -124,8 +124,8 @@ The project uses **multiple styling approaches intentionally** to demonstrate di
 ### Development Notes
 
 #### Node Version
-- **Required**: Node.js v22.17.0 (managed by Volta)
-- **Package manager**: pnpm (configured in package.json)
+- **Required**: Node.js pinned by Volta in `package.json` (`volta.node`, currently 26.x)
+- **Package manager**: pnpm, pinned by the `packageManager` field — do not reinstall it
 
 #### Build Characteristics
 - **ESM modules**: "type": "module" in package.json
@@ -138,6 +138,25 @@ The MSW (Mock Service Worker) integration is critical for development:
 2. Intercepts network requests during development
 3. Provides realistic API responses without backend
 4. Essential for experiments that demonstrate API integration
+
+## Cloud/VM environment notes
+
+This is a single Vite + React 19 SPA; all API traffic is mocked in-browser by MSW — there is no backend, database, or external service to run.
+
+- `pnpm dev` starts the only runtime process (Vite dev server on `http://localhost:5173`). MSW starts automatically inside the browser before React renders; no separate command is needed.
+- Playwright's Chromium must be installed once per fresh VM before running e2e: `pnpm exec playwright install chromium` (binaries are cached under `~/.cache/ms-playwright`). It is intentionally not part of dependency installation to keep startup lightweight.
+- `pnpm e2e` auto-starts the dev server via Playwright's `webServer` config, so you do not need to start `pnpm dev` first.
+
+### Known pre-existing breakages (verified 2026-11-29 — do not treat as environment problems, do not "fix" as part of setup)
+
+- **`pnpm lint` and `pnpm typecheck` fail on `main`** (reproduced by CI: Lint + Typecheck red, Build green). Causes: TypeScript 7 removed the `baseUrl` tsconfig option, and `@typescript-eslint` 8.x is incompatible with TypeScript 7. `pnpm build` still succeeds.
+- **Several experiment pages crash at runtime** with `classed.header is not a function` because `src/components/Header.ts` uses `classed-components@2.x`, which is broken with the current React 19 / Vite 8 bundle. Affected routes include `/mixi`, `/useoptimistic`, `/dateform`, `/imageupload`, `/arrayform`, `/contextmenu`, `/multi-file-upload`, `/windowOpen`, `/urlparams`, `/sandbox`, `/tailwindlineclamp`. `pnpm build` does not catch these because the bundler never executes the code.
+- The `/search` experiment fetches the absolute `http://localhost:3000/api/search`, but the MSW handler is registered for the relative `/api/search` (origin `:5173`), so the search request is not mocked and fails with `ERR_CONNECTION_REFUSED`.
+- Some `e2e` specs (`toppage`, `mui-migration`, `tailwind-line-clamp`) are **stale** and fail because the landing-page labels/pages changed; `context.spec.ts` passes. e2e is not part of CI.
+
+### Reliable pages for smoke-testing the environment
+
+`/` (landing), `/form` (React Hook Form: validation + submit), `/formobservatory` (live form-state lab), and `/context` (Context API demo) all render and work.
 
 ## Design Context
 
