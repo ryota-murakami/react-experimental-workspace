@@ -1,15 +1,18 @@
 import { X } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
-
 
 interface ThreadCreatorProps {
   onCreate: (title: string, content: string) => void
   onCancel: () => void
 }
 
-const ThreadCreator: React.FC<ThreadCreatorProps> = ({ onCreate, onCancel }) => {
+const ThreadCreator: React.FC<ThreadCreatorProps> = ({
+  onCreate,
+  onCancel,
+}) => {
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
 
@@ -23,20 +26,25 @@ const ThreadCreator: React.FC<ThreadCreatorProps> = ({ onCreate, onCancel }) => 
   }
 
   return (
-    <div className="bg-card rounded-xl shadow-sm border border-border p-6">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-foreground">New Discussion Thread</h3>
+    <div className="bg-card border-border rounded-xl border p-6 shadow-sm">
+      <div className="mb-4 flex items-center justify-between">
+        <h3 className="text-foreground text-lg font-semibold">
+          New Discussion Thread
+        </h3>
         <button
           onClick={onCancel}
-          className="p-2 rounded-lg hover:bg-muted transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+          className="hover:bg-muted flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 transition-colors"
         >
-          <X className="w-5 h-5 text-muted-foreground" />
+          <X className="text-muted-foreground h-5 w-5" />
         </button>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="thread-title" className="block text-sm font-medium text-foreground mb-2">
+          <label
+            htmlFor="thread-title"
+            className="text-foreground mb-2 block text-sm font-medium"
+          >
             Title *
           </label>
           <input
@@ -45,13 +53,16 @@ const ThreadCreator: React.FC<ThreadCreatorProps> = ({ onCreate, onCancel }) => 
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Thread title"
-            className="w-full px-4 py-2 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 min-h-[44px]"
+            className="border-input bg-background text-foreground placeholder:text-muted-foreground focus:ring-ring min-h-[44px] w-full rounded-lg border px-4 py-2 focus:ring-2 focus:ring-offset-2 focus:outline-none"
             required
           />
         </div>
 
         <div>
-          <label htmlFor="thread-content" className="block text-sm font-medium text-foreground mb-2">
+          <label
+            htmlFor="thread-content"
+            className="text-foreground mb-2 block text-sm font-medium"
+          >
             Content *
           </label>
           <textarea
@@ -60,16 +71,25 @@ const ThreadCreator: React.FC<ThreadCreatorProps> = ({ onCreate, onCancel }) => 
             onChange={(e) => setContent(e.target.value)}
             placeholder="Start the discussion..."
             rows={6}
-            className="w-full px-4 py-2 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 resize-none"
+            className="border-input bg-background text-foreground placeholder:text-muted-foreground focus:ring-ring w-full resize-none rounded-lg border px-4 py-2 focus:ring-2 focus:ring-offset-2 focus:outline-none"
             required
           />
         </div>
 
         <div className="flex gap-2 pt-2">
-          <Button type="button" variant="outline" onClick={onCancel} className="flex-1 min-h-[44px]">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={onCancel}
+            className="min-h-[44px] flex-1"
+          >
             Cancel
           </Button>
-          <Button type="submit" disabled={!title.trim() || !content.trim()} className="flex-1 min-h-[44px]">
+          <Button
+            type="submit"
+            disabled={!title.trim() || !content.trim()}
+            className="min-h-[44px] flex-1"
+          >
             Create Thread
           </Button>
         </div>
@@ -79,4 +99,3 @@ const ThreadCreator: React.FC<ThreadCreatorProps> = ({ onCreate, onCancel }) => 
 }
 
 export default ThreadCreator
-

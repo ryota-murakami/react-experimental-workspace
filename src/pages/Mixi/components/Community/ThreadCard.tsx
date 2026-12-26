@@ -1,6 +1,5 @@
 import { MessageSquare, Pin, Lock } from 'lucide-react'
-import React from 'react'
-
+import type React from 'react'
 
 import { cn } from '@/lib/utils'
 
@@ -37,8 +36,8 @@ const ThreadCard: React.FC<ThreadCardProps> = ({ thread, onClick }) => {
   return (
     <div
       className={cn(
-        'bg-card rounded-lg border border-border p-4 hover:shadow-md transition-shadow cursor-pointer',
-        thread.pinned && 'border-primary/50 bg-primary/5'
+        'bg-card border-border cursor-pointer rounded-lg border p-4 transition-shadow hover:shadow-md',
+        thread.pinned && 'border-primary/50 bg-primary/5',
       )}
       onClick={onClick}
       onKeyDown={handleKeyDown}
@@ -49,26 +48,30 @@ const ThreadCard: React.FC<ThreadCardProps> = ({ thread, onClick }) => {
         <img
           src={thread.author.avatar}
           alt={thread.author.name}
-          className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+          className="h-10 w-10 flex-shrink-0 rounded-full object-cover"
         />
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
+        <div className="min-w-0 flex-1">
+          <div className="mb-1 flex items-center gap-2">
             {thread.pinned && (
-              <Pin className="w-4 h-4 text-primary fill-current" />
+              <Pin className="text-primary h-4 w-4 fill-current" />
             )}
             {thread.locked && (
-              <Lock className="w-4 h-4 text-muted-foreground" />
+              <Lock className="text-muted-foreground h-4 w-4" />
             )}
-            <h3 className="font-semibold text-foreground truncate">{thread.title}</h3>
+            <h3 className="text-foreground truncate font-semibold">
+              {thread.title}
+            </h3>
           </div>
-          <p className="text-sm text-muted-foreground line-clamp-2 mb-2">{thread.content}</p>
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
+          <p className="text-muted-foreground mb-2 line-clamp-2 text-sm">
+            {thread.content}
+          </p>
+          <div className="text-muted-foreground flex items-center gap-4 text-xs">
             <span>{thread.author.name}</span>
             <span>·</span>
             <time>{formatTime(thread.lastCommentAt || thread.updatedAt)}</time>
             <span>·</span>
             <div className="flex items-center gap-1">
-              <MessageSquare className="w-3 h-3" />
+              <MessageSquare className="h-3 w-3" />
               <span>{thread.commentCount}</span>
             </div>
           </div>
@@ -79,4 +82,3 @@ const ThreadCard: React.FC<ThreadCardProps> = ({ thread, onClick }) => {
 }
 
 export default ThreadCard
-

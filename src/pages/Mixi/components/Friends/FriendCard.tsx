@@ -1,5 +1,5 @@
 import { UserPlus, UserCheck, UserX, X, Users } from 'lucide-react'
-import React from 'react'
+import type React from 'react'
 
 import { Button } from '@/components/ui/button'
 
@@ -29,39 +29,43 @@ const FriendCard: React.FC<FriendCardProps> = ({
   const friendStatus = user.friendStatus || (friend ? 'friends' : 'none')
 
   return (
-    <div className="bg-card rounded-xl shadow-sm border border-border p-4 hover:shadow-md transition-shadow">
+    <div className="bg-card border-border rounded-xl border p-4 shadow-sm transition-shadow hover:shadow-md">
       <div className="flex items-start gap-4">
         <img
           src={user.avatar}
           alt={user.name}
-          className="w-16 h-16 rounded-full object-cover flex-shrink-0"
+          className="h-16 w-16 flex-shrink-0 rounded-full object-cover"
         />
-        <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-foreground mb-1">{user.name}</h3>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-foreground mb-1 font-semibold">{user.name}</h3>
           {user.bio && (
-            <p className="text-sm text-muted-foreground mb-2 line-clamp-2">{user.bio}</p>
+            <p className="text-muted-foreground mb-2 line-clamp-2 text-sm">
+              {user.bio}
+            </p>
           )}
-          {showMutualFriends && user.mutualFriends !== undefined && user.mutualFriends > 0 && (
-            <div className="flex items-center gap-1 text-xs text-muted-foreground mb-2">
-              <Users className="w-3 h-3" />
-              <span>{user.mutualFriends} mutual friends</span>
-            </div>
-          )}
+          {showMutualFriends &&
+            user.mutualFriends !== undefined &&
+            user.mutualFriends > 0 && (
+              <div className="text-muted-foreground mb-2 flex items-center gap-1 text-xs">
+                <Users className="h-3 w-3" />
+                <span>{user.mutualFriends} mutual friends</span>
+              </div>
+            )}
           {friend && (
-            <p className="text-xs text-muted-foreground">
+            <p className="text-muted-foreground text-xs">
               Friends since {new Date(friend.since).toLocaleDateString()}
             </p>
           )}
 
           {/* Actions */}
-          <div className="flex gap-2 mt-3">
+          <div className="mt-3 flex gap-2">
             {friendStatus === 'none' && onAddFriend && (
               <Button
                 onClick={onAddFriend}
                 size="sm"
-                className="flex-1 min-h-[44px]"
+                className="min-h-[44px] flex-1"
               >
-                <UserPlus className="w-4 h-4 mr-2" />
+                <UserPlus className="mr-2 h-4 w-4" />
                 Add Friend
               </Button>
             )}
@@ -70,9 +74,9 @@ const FriendCard: React.FC<FriendCardProps> = ({
                 onClick={onCancelRequest}
                 variant="outline"
                 size="sm"
-                className="flex-1 min-h-[44px]"
+                className="min-h-[44px] flex-1"
               >
-                <X className="w-4 h-4 mr-2" />
+                <X className="mr-2 h-4 w-4" />
                 Cancel Request
               </Button>
             )}
@@ -82,9 +86,9 @@ const FriendCard: React.FC<FriendCardProps> = ({
                   <Button
                     onClick={onAcceptRequest}
                     size="sm"
-                    className="flex-1 min-h-[44px]"
+                    className="min-h-[44px] flex-1"
                   >
-                    <UserCheck className="w-4 h-4 mr-2" />
+                    <UserCheck className="mr-2 h-4 w-4" />
                     Accept
                   </Button>
                 )}
@@ -95,7 +99,7 @@ const FriendCard: React.FC<FriendCardProps> = ({
                     size="sm"
                     className="min-h-[44px]"
                   >
-                    <UserX className="w-4 h-4" />
+                    <UserX className="h-4 w-4" />
                   </Button>
                 )}
               </>
@@ -105,9 +109,9 @@ const FriendCard: React.FC<FriendCardProps> = ({
                 onClick={onRemoveFriend}
                 variant="outline"
                 size="sm"
-                className="flex-1 min-h-[44px]"
+                className="min-h-[44px] flex-1"
               >
-                <UserX className="w-4 h-4 mr-2" />
+                <UserX className="mr-2 h-4 w-4" />
                 Remove Friend
               </Button>
             )}
@@ -119,4 +123,3 @@ const FriendCard: React.FC<FriendCardProps> = ({
 }
 
 export default FriendCard
-

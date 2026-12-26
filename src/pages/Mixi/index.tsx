@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react'
+import type React from 'react'
+import { useEffect, useState } from 'react'
 
 import Header from '@/components/Header'
 import { Page } from '@/components/Page'
@@ -71,7 +72,9 @@ const Mixi: React.FC<Props> = () => {
 
   // Community state
   const [communities, setCommunities] = useState<Community[]>([])
-  const [selectedCommunityId, setSelectedCommunityId] = useState<string | null>(null)
+  const [selectedCommunityId, setSelectedCommunityId] = useState<string | null>(
+    null,
+  )
   const [selectedThreadId, setSelectedThreadId] = useState<string | null>(null)
   const [threads, setThreads] = useState<Thread[]>([])
   const [communitiesLoading, setCommunitiesLoading] = useState(false)
@@ -83,16 +86,22 @@ const Mixi: React.FC<Props> = () => {
 
   // Footprint state
   const [footprints, setFootprints] = useState<Footprint[]>([])
-  const [footprintSettings, setFootprintSettings] = useState<FootprintSettings>({
-    enabled: true,
-    showVisitCount: true,
-  })
+  const [footprintSettings, setFootprintSettings] = useState<FootprintSettings>(
+    {
+      enabled: true,
+      showVisitCount: true,
+    },
+  )
   const [footprintsLoading, setFootprintsLoading] = useState(false)
 
   // Messages state
   const [conversations, setConversations] = useState<Conversation[]>([])
-  const [selectedConversationId, setSelectedConversationId] = useState<string | null>(null)
-  const [conversationMessages, setConversationMessages] = useState<Message[]>([])
+  const [selectedConversationId, setSelectedConversationId] = useState<
+    string | null
+  >(null)
+  const [conversationMessages, setConversationMessages] = useState<Message[]>(
+    [],
+  )
   const [messagesLoading, setMessagesLoading] = useState(false)
 
   // Status Updates state
@@ -136,7 +145,9 @@ const Mixi: React.FC<Props> = () => {
           const response = await getCommunities()
           setCommunities(response.communities)
         } catch (err) {
-          setError(err instanceof Error ? err.message : 'Failed to load communities')
+          setError(
+            err instanceof Error ? err.message : 'Failed to load communities',
+          )
         } finally {
           setCommunitiesLoading(false)
         }
@@ -150,10 +161,14 @@ const Mixi: React.FC<Props> = () => {
     if (selectedCommunityId) {
       const fetchThreads = async (): Promise<void> => {
         try {
-          const response = await getCommunityThreads(selectedCommunityId, { limit: 50 })
+          const response = await getCommunityThreads(selectedCommunityId, {
+            limit: 50,
+          })
           setThreads(response.threads)
         } catch (err) {
-          setError(err instanceof Error ? err.message : 'Failed to load threads')
+          setError(
+            err instanceof Error ? err.message : 'Failed to load threads',
+          )
         }
       }
       fetchThreads()
@@ -173,7 +188,9 @@ const Mixi: React.FC<Props> = () => {
           setFriends(friendsResponse.friends)
           setFriendRequests(requestsResponse.requests)
         } catch (err) {
-          setError(err instanceof Error ? err.message : 'Failed to load friends data')
+          setError(
+            err instanceof Error ? err.message : 'Failed to load friends data',
+          )
         } finally {
           setFriendsLoading(false)
         }
@@ -195,7 +212,9 @@ const Mixi: React.FC<Props> = () => {
           setFootprints(footprintsResponse.footprints)
           setFootprintSettings(settingsResponse.settings)
         } catch (err) {
-          setError(err instanceof Error ? err.message : 'Failed to load footprints')
+          setError(
+            err instanceof Error ? err.message : 'Failed to load footprints',
+          )
         } finally {
           setFootprintsLoading(false)
         }
@@ -213,7 +232,9 @@ const Mixi: React.FC<Props> = () => {
           const response = await getProfile()
           setProfile(response.profile)
         } catch (err) {
-          setError(err instanceof Error ? err.message : 'Failed to load profile')
+          setError(
+            err instanceof Error ? err.message : 'Failed to load profile',
+          )
         } finally {
           setProfileLoading(false)
         }
@@ -231,7 +252,9 @@ const Mixi: React.FC<Props> = () => {
           const response = await getConversations({ limit: 50 })
           setConversations(response.conversations)
         } catch (err) {
-          setError(err instanceof Error ? err.message : 'Failed to load conversations')
+          setError(
+            err instanceof Error ? err.message : 'Failed to load conversations',
+          )
         } finally {
           setMessagesLoading(false)
         }
@@ -245,18 +268,23 @@ const Mixi: React.FC<Props> = () => {
     if (selectedConversationId) {
       const fetchMessages = async (): Promise<void> => {
         try {
-          const response = await getConversationMessages(selectedConversationId, { limit: 100 })
+          const response = await getConversationMessages(
+            selectedConversationId,
+            { limit: 100 },
+          )
           setConversationMessages(response.messages)
           // Mark conversation as read
           await markConversationRead(selectedConversationId)
           // Update conversation in list
           setConversations((prev) =>
             prev.map((c) =>
-              c.id === selectedConversationId ? { ...c, unreadCount: 0 } : c
-            )
+              c.id === selectedConversationId ? { ...c, unreadCount: 0 } : c,
+            ),
           )
         } catch (err) {
-          setError(err instanceof Error ? err.message : 'Failed to load messages')
+          setError(
+            err instanceof Error ? err.message : 'Failed to load messages',
+          )
         }
       }
       fetchMessages()
@@ -266,7 +294,7 @@ const Mixi: React.FC<Props> = () => {
   }, [selectedConversationId])
 
   const handlePostCreate = async (
-    postData: Omit<Post, 'id' | 'createdAt' | 'likes' | 'liked' | 'comments'>
+    postData: Omit<Post, 'id' | 'createdAt' | 'likes' | 'liked' | 'comments'>,
   ): Promise<void> => {
     try {
       const response = await createPost({
@@ -286,15 +314,16 @@ const Mixi: React.FC<Props> = () => {
   const handlePostLike = async (postId: string): Promise<void> => {
     try {
       const response = await toggleLike(postId)
-      setPosts(
-        posts.map((post) => (post.id === postId ? response.post : post))
-      )
+      setPosts(posts.map((post) => (post.id === postId ? response.post : post)))
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to toggle like')
     }
   }
 
-  const handleCommentAdd = async (postId: string, content: string): Promise<void> => {
+  const handleCommentAdd = async (
+    postId: string,
+    content: string,
+  ): Promise<void> => {
     try {
       const response = await addComment(postId, {
         content,
@@ -309,14 +338,18 @@ const Mixi: React.FC<Props> = () => {
             }
           }
           return post
-        })
+        }),
       )
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to add comment')
     }
   }
 
-  const handleReplyAdd = async (postId: string, commentId: string, content: string): Promise<void> => {
+  const handleReplyAdd = async (
+    postId: string,
+    commentId: string,
+    content: string,
+  ): Promise<void> => {
     try {
       const response = await addReply(postId, commentId, {
         content,
@@ -339,7 +372,7 @@ const Mixi: React.FC<Props> = () => {
             }
           }
           return post
-        })
+        }),
       )
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to add reply')
@@ -351,7 +384,7 @@ const Mixi: React.FC<Props> = () => {
       case 'diary':
         if (loading) {
           return (
-            <div className="w-full max-w-2xl mx-auto py-12 text-center text-muted-foreground">
+            <div className="text-muted-foreground mx-auto w-full max-w-2xl py-12 text-center">
               <p className="text-lg">Loading posts...</p>
             </div>
           )
@@ -359,19 +392,21 @@ const Mixi: React.FC<Props> = () => {
 
         if (error) {
           return (
-            <div className="w-full max-w-2xl mx-auto py-12 text-center">
-              <p className="text-lg text-destructive">Error: {error}</p>
+            <div className="mx-auto w-full max-w-2xl py-12 text-center">
+              <p className="text-destructive text-lg">Error: {error}</p>
             </div>
           )
         }
 
         return (
-          <div className="w-full max-w-2xl mx-auto space-y-8">
+          <div className="mx-auto w-full max-w-2xl space-y-8">
             {/* Status Updates Section */}
             <div>
-              <h2 className="text-xl font-semibold text-foreground mb-4">Status Updates</h2>
+              <h2 className="text-foreground mb-4 text-xl font-semibold">
+                Status Updates
+              </h2>
               {statusesLoading ? (
-                <div className="text-center py-8 text-muted-foreground">
+                <div className="text-muted-foreground py-8 text-center">
                   <p>Loading status updates...</p>
                 </div>
               ) : (
@@ -385,17 +420,27 @@ const Mixi: React.FC<Props> = () => {
                       })
                       setStatuses([response.status, ...statuses])
                     } catch (err) {
-                      setError(err instanceof Error ? err.message : 'Failed to create status')
+                      setError(
+                        err instanceof Error
+                          ? err.message
+                          : 'Failed to create status',
+                      )
                     }
                   }}
                   onLike={async (statusId) => {
                     try {
                       const response = await toggleStatusLike(statusId)
                       setStatuses(
-                        statuses.map((s) => (s.id === statusId ? response.status : s))
+                        statuses.map((s) =>
+                          s.id === statusId ? response.status : s,
+                        ),
                       )
                     } catch (err) {
-                      setError(err instanceof Error ? err.message : 'Failed to toggle like')
+                      setError(
+                        err instanceof Error
+                          ? err.message
+                          : 'Failed to toggle like',
+                      )
                     }
                   }}
                 />
@@ -404,7 +449,9 @@ const Mixi: React.FC<Props> = () => {
 
             {/* Diary Posts Section */}
             <div>
-              <h2 className="text-xl font-semibold text-foreground mb-4">Diary</h2>
+              <h2 className="text-foreground mb-4 text-xl font-semibold">
+                Diary
+              </h2>
               <DiaryFeed
                 posts={posts}
                 onPostCreate={handlePostCreate}
@@ -417,7 +464,9 @@ const Mixi: React.FC<Props> = () => {
         )
       case 'community':
         if (selectedCommunityId) {
-          const selectedCommunity = communities.find((c) => c.id === selectedCommunityId)
+          const selectedCommunity = communities.find(
+            (c) => c.id === selectedCommunityId,
+          )
           if (!selectedCommunity) {
             setSelectedCommunityId(null)
             return null
@@ -442,10 +491,16 @@ const Mixi: React.FC<Props> = () => {
                   setThreads([response.thread, ...threads])
                   setSelectedThreadId(response.thread.id)
                 } catch (err) {
-                  setError(err instanceof Error ? err.message : 'Failed to create thread')
+                  setError(
+                    err instanceof Error
+                      ? err.message
+                      : 'Failed to create thread',
+                  )
                 }
               }}
-              onSelectThread={(threadId) => setSelectedThreadId(threadId || null)}
+              onSelectThread={(threadId) =>
+                setSelectedThreadId(threadId || null)
+              }
               onCommentAdd={async (threadId, content) => {
                 try {
                   const response = await addThreadComment(threadId, {
@@ -462,10 +517,14 @@ const Mixi: React.FC<Props> = () => {
                         }
                       }
                       return thread
-                    })
+                    }),
                   )
                 } catch (err) {
-                  setError(err instanceof Error ? err.message : 'Failed to add comment')
+                  setError(
+                    err instanceof Error
+                      ? err.message
+                      : 'Failed to add comment',
+                  )
                 }
               }}
               onReplyAdd={async (threadId, commentId, content) => {
@@ -483,7 +542,10 @@ const Mixi: React.FC<Props> = () => {
                             if (comment.id === commentId) {
                               return {
                                 ...comment,
-                                replies: [...(comment.replies || []), response.reply],
+                                replies: [
+                                  ...(comment.replies || []),
+                                  response.reply,
+                                ],
                               }
                             }
                             return comment
@@ -491,10 +553,12 @@ const Mixi: React.FC<Props> = () => {
                         }
                       }
                       return thread
-                    })
+                    }),
                   )
                 } catch (err) {
-                  setError(err instanceof Error ? err.message : 'Failed to add reply')
+                  setError(
+                    err instanceof Error ? err.message : 'Failed to add reply',
+                  )
                 }
               }}
             />
@@ -503,7 +567,7 @@ const Mixi: React.FC<Props> = () => {
 
         if (communitiesLoading) {
           return (
-            <div className="w-full max-w-4xl mx-auto py-12 text-center text-muted-foreground">
+            <div className="text-muted-foreground mx-auto w-full max-w-4xl py-12 text-center">
               <p className="text-lg">Loading communities...</p>
             </div>
           )
@@ -518,36 +582,54 @@ const Mixi: React.FC<Props> = () => {
                 setCommunities([response.community, ...communities])
                 setSelectedCommunityId(response.community.id)
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to create community')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to create community',
+                )
               }
             }}
             onJoinCommunity={async (communityId) => {
               try {
                 const response = await joinCommunity(communityId)
                 setCommunities(
-                  communities.map((c) => (c.id === communityId ? response.community : c))
+                  communities.map((c) =>
+                    c.id === communityId ? response.community : c,
+                  ),
                 )
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to join community')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to join community',
+                )
               }
             }}
             onLeaveCommunity={async (communityId) => {
               try {
                 const response = await leaveCommunity(communityId)
                 setCommunities(
-                  communities.map((c) => (c.id === communityId ? response.community : c))
+                  communities.map((c) =>
+                    c.id === communityId ? response.community : c,
+                  ),
                 )
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to leave community')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to leave community',
+                )
               }
             }}
-            onSelectCommunity={(communityId) => setSelectedCommunityId(communityId)}
+            onSelectCommunity={(communityId) =>
+              setSelectedCommunityId(communityId)
+            }
           />
         )
       case 'mymixi':
         if (friendsLoading) {
           return (
-            <div className="w-full max-w-4xl mx-auto py-12 text-center text-muted-foreground">
+            <div className="text-muted-foreground mx-auto w-full max-w-4xl py-12 text-center">
               <p className="text-lg">Loading friends...</p>
             </div>
           )
@@ -562,7 +644,11 @@ const Mixi: React.FC<Props> = () => {
                 await removeFriend(friendId)
                 setFriends(friends.filter((f) => f.id !== friendId))
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to remove friend')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to remove friend',
+                )
               }
             }}
             onAcceptRequest={async (requestId) => {
@@ -570,28 +656,46 @@ const Mixi: React.FC<Props> = () => {
                 const response = await acceptFriendRequest(requestId)
                 setFriends([...friends, response.friend])
                 setFriendRequests(
-                  friendRequests.map((r) => (r.id === requestId ? response.request : r))
+                  friendRequests.map((r) =>
+                    r.id === requestId ? response.request : r,
+                  ),
                 )
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to accept request')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to accept request',
+                )
               }
             }}
             onRejectRequest={async (requestId) => {
               try {
                 const response = await rejectFriendRequest(requestId)
                 setFriendRequests(
-                  friendRequests.map((r) => (r.id === requestId ? response.request : r))
+                  friendRequests.map((r) =>
+                    r.id === requestId ? response.request : r,
+                  ),
                 )
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to reject request')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to reject request',
+                )
               }
             }}
             onCancelRequest={async (requestId) => {
               try {
                 await cancelFriendRequest(requestId)
-                setFriendRequests(friendRequests.filter((r) => r.id !== requestId))
+                setFriendRequests(
+                  friendRequests.filter((r) => r.id !== requestId),
+                )
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to cancel request')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to cancel request',
+                )
               }
             }}
             onAddFriend={async (userId) => {
@@ -599,7 +703,11 @@ const Mixi: React.FC<Props> = () => {
                 const response = await sendFriendRequest(userId)
                 setFriendRequests([...friendRequests, response.request])
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to send friend request')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to send friend request',
+                )
               }
             }}
             searchUsers={searchUsers}
@@ -608,7 +716,7 @@ const Mixi: React.FC<Props> = () => {
       case 'messages':
         if (messagesLoading && conversations.length === 0) {
           return (
-            <div className="w-full max-w-2xl mx-auto py-12 text-center text-muted-foreground">
+            <div className="text-muted-foreground mx-auto w-full max-w-2xl py-12 text-center">
               <p className="text-lg">Loading messages...</p>
             </div>
           )
@@ -629,7 +737,10 @@ const Mixi: React.FC<Props> = () => {
                   images,
                   links,
                 })
-                setConversationMessages([...conversationMessages, response.message])
+                setConversationMessages([
+                  ...conversationMessages,
+                  response.message,
+                ])
                 // Update conversation in list
                 setConversations(
                   conversations.map((c) =>
@@ -639,11 +750,13 @@ const Mixi: React.FC<Props> = () => {
                           lastMessage: response.message,
                           updatedAt: response.message.createdAt,
                         }
-                      : c
-                  )
+                      : c,
+                  ),
                 )
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to send message')
+                setError(
+                  err instanceof Error ? err.message : 'Failed to send message',
+                )
               }
             }}
             onCreateConversation={async () => {
@@ -651,11 +764,17 @@ const Mixi: React.FC<Props> = () => {
               // In a real app, this would open a user picker
               if (friends.length > 0) {
                 try {
-                  const response = await getOrCreateConversation(friends[0].user.id)
+                  const response = await getOrCreateConversation(
+                    friends[0].user.id,
+                  )
                   setConversations([response.conversation, ...conversations])
                   setSelectedConversationId(response.conversation.id)
                 } catch (err) {
-                  setError(err instanceof Error ? err.message : 'Failed to create conversation')
+                  setError(
+                    err instanceof Error
+                      ? err.message
+                      : 'Failed to create conversation',
+                  )
                 }
               }
             }}
@@ -665,7 +784,7 @@ const Mixi: React.FC<Props> = () => {
       case 'profile':
         if (profileLoading || footprintsLoading || !profile) {
           return (
-            <div className="w-full max-w-4xl mx-auto py-12 text-center text-muted-foreground">
+            <div className="text-muted-foreground mx-auto w-full max-w-4xl py-12 text-center">
               <p className="text-lg">Loading profile...</p>
             </div>
           )
@@ -679,7 +798,11 @@ const Mixi: React.FC<Props> = () => {
                 const response = await updateProfile(updates)
                 setProfile(response.profile)
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to update profile')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to update profile',
+                )
               }
             }}
             footprints={footprints}
@@ -689,7 +812,11 @@ const Mixi: React.FC<Props> = () => {
                 await deleteFootprint(footprintId)
                 setFootprints(footprints.filter((f) => f.id !== footprintId))
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to delete footprint')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to delete footprint',
+                )
               }
             }}
             onClearFootprints={async () => {
@@ -697,7 +824,11 @@ const Mixi: React.FC<Props> = () => {
                 await clearFootprints()
                 setFootprints([])
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to clear footprints')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to clear footprints',
+                )
               }
             }}
             onUpdateFootprintSettings={async (settings) => {
@@ -705,7 +836,11 @@ const Mixi: React.FC<Props> = () => {
                 const response = await updateFootprintSettings(settings)
                 setFootprintSettings(response.settings)
               } catch (err) {
-                setError(err instanceof Error ? err.message : 'Failed to update settings')
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : 'Failed to update settings',
+                )
               }
             }}
           />

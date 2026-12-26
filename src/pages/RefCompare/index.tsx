@@ -1,4 +1,5 @@
-import React, { useRef, createRef, useState } from 'react'
+import type React from 'react'
+import { useRef, createRef, useState } from 'react'
 
 import Header from '../../components/Header'
 import { Page } from '../../components/Page'

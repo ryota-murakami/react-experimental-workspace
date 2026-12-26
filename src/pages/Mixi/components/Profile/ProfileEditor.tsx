@@ -1,8 +1,8 @@
 import { Save, X } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
-
 
 import HobbiesEditor from './HobbiesEditor'
 import type { Profile } from './types'
@@ -13,7 +13,11 @@ interface ProfileEditorProps {
   onCancel: () => void
 }
 
-const ProfileEditor: React.FC<ProfileEditorProps> = ({ profile, onSave, onCancel }) => {
+const ProfileEditor: React.FC<ProfileEditorProps> = ({
+  profile,
+  onSave,
+  onCancel,
+}) => {
   const [bio, setBio] = useState(profile.bio)
   const [hobbies, setHobbies] = useState(profile.hobbies)
   const [icon, setIcon] = useState(profile.icon)
@@ -32,9 +36,9 @@ const ProfileEditor: React.FC<ProfileEditorProps> = ({ profile, onSave, onCancel
     icon !== profile.icon
 
   return (
-    <div className="bg-card rounded-xl shadow-sm border border-border p-6 space-y-6">
+    <div className="bg-card border-border space-y-6 rounded-xl border p-6 shadow-sm">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-foreground">Edit Profile</h3>
+        <h3 className="text-foreground text-lg font-semibold">Edit Profile</h3>
         <div className="flex gap-2">
           <Button
             variant="outline"
@@ -42,7 +46,7 @@ const ProfileEditor: React.FC<ProfileEditorProps> = ({ profile, onSave, onCancel
             size="sm"
             className="min-h-[36px]"
           >
-            <X className="w-4 h-4 mr-2" />
+            <X className="mr-2 h-4 w-4" />
             Cancel
           </Button>
           <Button
@@ -51,7 +55,7 @@ const ProfileEditor: React.FC<ProfileEditorProps> = ({ profile, onSave, onCancel
             size="sm"
             className="min-h-[36px]"
           >
-            <Save className="w-4 h-4 mr-2" />
+            <Save className="mr-2 h-4 w-4" />
             Save
           </Button>
         </div>
@@ -59,14 +63,17 @@ const ProfileEditor: React.FC<ProfileEditorProps> = ({ profile, onSave, onCancel
 
       {/* Avatar/Icon */}
       <div>
-        <label htmlFor="profile-icon" className="block text-sm font-medium text-foreground mb-2">
+        <label
+          htmlFor="profile-icon"
+          className="text-foreground mb-2 block text-sm font-medium"
+        >
           Profile Icon
         </label>
         <div className="flex items-center gap-4">
           <img
             src={icon}
             alt="Profile icon"
-            className="w-20 h-20 rounded-full object-cover border-2 border-border"
+            className="border-border h-20 w-20 rounded-full border-2 object-cover"
           />
           <div className="flex-1">
             <input
@@ -75,9 +82,9 @@ const ProfileEditor: React.FC<ProfileEditorProps> = ({ profile, onSave, onCancel
               value={icon}
               onChange={(e) => setIcon(e.target.value)}
               placeholder="Icon URL"
-              className="w-full px-3 py-2 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-sm min-h-[44px]"
+              className="border-input bg-background text-foreground placeholder:text-muted-foreground focus:ring-ring min-h-[44px] w-full rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:ring-offset-2 focus:outline-none"
             />
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-muted-foreground mt-1 text-xs">
               Enter a URL for your profile icon
             </p>
           </div>
@@ -86,7 +93,10 @@ const ProfileEditor: React.FC<ProfileEditorProps> = ({ profile, onSave, onCancel
 
       {/* Bio */}
       <div>
-        <label htmlFor="bio" className="block text-sm font-medium text-foreground mb-2">
+        <label
+          htmlFor="bio"
+          className="text-foreground mb-2 block text-sm font-medium"
+        >
           Bio
         </label>
         <textarea
@@ -99,19 +109,28 @@ const ProfileEditor: React.FC<ProfileEditorProps> = ({ profile, onSave, onCancel
           }}
           rows={4}
           maxLength={500}
-          className="w-full px-3 py-2 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 resize-none min-h-[100px]"
+          className="border-input bg-background text-foreground placeholder:text-muted-foreground focus:ring-ring min-h-[100px] w-full resize-none rounded-lg border px-3 py-2 focus:ring-2 focus:ring-offset-2 focus:outline-none"
           placeholder="Tell us about yourself..."
         />
-        <p className="text-xs text-muted-foreground mt-1">{bio.length}/500 characters</p>
+        <p className="text-muted-foreground mt-1 text-xs">
+          {bio.length}/500 characters
+        </p>
       </div>
 
       {/* Hobbies */}
       <div>
-        <label htmlFor="hobbies-editor" className="block text-sm font-medium text-foreground mb-2">
+        <label
+          htmlFor="hobbies-editor"
+          className="text-foreground mb-2 block text-sm font-medium"
+        >
           Hobbies
         </label>
         <div id="hobbies-editor">
-          <HobbiesEditor hobbies={hobbies} onChange={setHobbies} maxHobbies={10} />
+          <HobbiesEditor
+            hobbies={hobbies}
+            onChange={setHobbies}
+            maxHobbies={10}
+          />
         </div>
       </div>
     </div>
@@ -119,4 +138,3 @@ const ProfileEditor: React.FC<ProfileEditorProps> = ({ profile, onSave, onCancel
 }
 
 export default ProfileEditor
-

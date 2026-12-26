@@ -1,4 +1,11 @@
-import React, { useState, useDeferredValue, startTransition, useCallback, useMemo } from 'react'
+import type React from 'react'
+import {
+  useState,
+  useDeferredValue,
+  startTransition,
+  useCallback,
+  useMemo,
+} from 'react'
 
 import { Page } from '@/components/Page'
 
@@ -7,7 +14,7 @@ import styles from './ViewTransision.module.css'
 // Utility function to handle View Transitions
 const withViewTransition = (callback: () => void): void => {
   if ('startViewTransition' in document) {
-    (document as any).startViewTransition(callback)
+    ;(document as any).startViewTransition(callback)
   } else {
     callback()
   }
@@ -22,7 +29,7 @@ const mockVideos = [
     duration: '12:34',
     channel: 'React Conf',
     views: '45K views',
-    category: 'react'
+    category: 'react',
   },
   {
     id: 'video2',
@@ -31,7 +38,7 @@ const mockVideos = [
     duration: '8:45',
     channel: 'Design Academy',
     views: '28K views',
-    category: 'css'
+    category: 'css',
   },
   {
     id: 'video3',
@@ -40,7 +47,7 @@ const mockVideos = [
     duration: '15:22',
     channel: 'JS Mastery',
     views: '67K views',
-    category: 'javascript'
+    category: 'javascript',
   },
   {
     id: 'video4',
@@ -49,7 +56,7 @@ const mockVideos = [
     duration: '22:18',
     channel: 'Code with Tim',
     views: '33K views',
-    category: 'typescript'
+    category: 'typescript',
   },
   {
     id: 'video5',
@@ -58,7 +65,7 @@ const mockVideos = [
     duration: '18:56',
     channel: 'Backend Guru',
     views: '41K views',
-    category: 'nodejs'
+    category: 'nodejs',
   },
   {
     id: 'video6',
@@ -67,7 +74,7 @@ const mockVideos = [
     duration: '25:43',
     channel: 'API Masters',
     views: '52K views',
-    category: 'nodejs'
+    category: 'nodejs',
   },
   {
     id: 'video7',
@@ -76,7 +83,7 @@ const mockVideos = [
     duration: '14:32',
     channel: 'Testing Pro',
     views: '19K views',
-    category: 'react'
+    category: 'react',
   },
   {
     id: 'video8',
@@ -85,8 +92,8 @@ const mockVideos = [
     duration: '11:27',
     channel: 'CSS Ninja',
     views: '36K views',
-    category: 'css'
-  }
+    category: 'css',
+  },
 ]
 
 interface Video {
@@ -109,16 +116,19 @@ const VideoCard: React.FC<VideoCardProps> = ({ video, onClick }) => {
     withViewTransition(() => onClick(video))
   }, [video, onClick])
 
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      handleClick()
-    }
-  }, [handleClick])
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault()
+        handleClick()
+      }
+    },
+    [handleClick],
+  )
 
   return (
     <div
-      className={`bg-white rounded-lg shadow-md overflow-hidden cursor-pointer ${styles['video-card']}`}
+      className={`cursor-pointer overflow-hidden rounded-lg bg-white shadow-md ${styles['video-card']}`}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       role="button"
@@ -130,17 +140,19 @@ const VideoCard: React.FC<VideoCardProps> = ({ video, onClick }) => {
         <img
           src={video.thumbnail}
           alt={video.title}
-          className={`w-full h-48 object-cover ${styles['video-thumbnail']}`}
+          className={`h-48 w-full object-cover ${styles['video-thumbnail']}`}
           loading="lazy"
         />
-        <span className="absolute bottom-2 right-2 bg-black bg-opacity-75 text-white px-2 py-1 rounded text-sm">
+        <span className="bg-opacity-75 absolute right-2 bottom-2 rounded bg-black px-2 py-1 text-sm text-white">
           {video.duration}
         </span>
       </div>
       <div className="p-4">
-        <h3 className="font-semibold text-lg mb-2 line-clamp-2">{video.title}</h3>
-        <p className="text-gray-600 text-sm mb-1">{video.channel}</p>
-        <p className="text-gray-500 text-sm">{video.views}</p>
+        <h3 className="mb-2 line-clamp-2 text-lg font-semibold">
+          {video.title}
+        </h3>
+        <p className="mb-1 text-sm text-gray-600">{video.channel}</p>
+        <p className="text-sm text-gray-500">{video.views}</p>
       </div>
     </div>
   )
@@ -156,17 +168,20 @@ const VideoOverlay: React.FC<VideoOverlayProps> = ({ video, onClose }) => {
     onClose()
   }, [onClose])
 
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      onClose()
-    }
-  }, [onClose])
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose()
+      }
+    },
+    [onClose],
+  )
 
   if (!video) return null
 
   return (
     <div
-      className={`fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4 ${styles['overlay-enter']}`}
+      className={`bg-opacity-80 fixed inset-0 z-50 flex items-center justify-center bg-black p-4 ${styles['overlay-enter']}`}
       onClick={handleBackdropClick}
       onKeyDown={handleKeyDown}
       role="button"
@@ -174,7 +189,7 @@ const VideoOverlay: React.FC<VideoOverlayProps> = ({ video, onClose }) => {
       tabIndex={0}
     >
       <div
-        className="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-auto"
+        className="max-h-[90vh] w-full max-w-4xl overflow-auto rounded-lg bg-white"
         role="dialog"
         aria-modal="true"
         aria-labelledby="video-title"
@@ -183,28 +198,31 @@ const VideoOverlay: React.FC<VideoOverlayProps> = ({ video, onClose }) => {
         <div className="relative">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 z-10 bg-black bg-opacity-50 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-opacity-75 transition-all"
+            className="bg-opacity-50 hover:bg-opacity-75 absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black text-white transition-all"
           >
             ×
           </button>
           <img
             src={video.thumbnail}
             alt={video.title}
-            className="w-full h-64 md:h-96 object-cover"
+            className="h-64 w-full object-cover md:h-96"
           />
         </div>
         <div className="p-6">
-          <h2 id="video-title" className="text-2xl font-bold mb-4">{video.title}</h2>
-          <div className="flex items-center justify-between mb-4">
+          <h2 id="video-title" className="mb-4 text-2xl font-bold">
+            {video.title}
+          </h2>
+          <div className="mb-4 flex items-center justify-between">
             <span className="text-lg font-medium">{video.channel}</span>
             <span className="text-gray-600">{video.views}</span>
           </div>
-          <div className="bg-gray-100 p-4 rounded">
+          <div className="rounded bg-gray-100 p-4">
             <p className="text-gray-700">
-              This is a placeholder for the video player. In a real implementation,
-              you would embed the actual YouTube video player here.
+              This is a placeholder for the video player. In a real
+              implementation, you would embed the actual YouTube video player
+              here.
             </p>
-            <div className="mt-4 flex items-center justify-center bg-gray-300 h-32 rounded">
+            <div className="mt-4 flex h-32 items-center justify-center rounded bg-gray-300">
               <span className="text-gray-600">Video Player Placeholder</span>
             </div>
           </div>
@@ -222,13 +240,18 @@ const ViewTransision: React.FC = () => {
   const deferredSearchQuery = useDeferredValue(searchQuery)
   const deferredCategory = useDeferredValue(selectedCategory)
 
-  const categories = useMemo(() => ['all', 'react', 'javascript', 'typescript', 'css', 'nodejs'], [])
+  const categories = useMemo(
+    () => ['all', 'react', 'javascript', 'typescript', 'css', 'nodejs'],
+    [],
+  )
 
   const filteredVideos = useMemo(() => {
-    return mockVideos.filter(video => {
-      const matchesSearch = video.title.toLowerCase().includes(deferredSearchQuery.toLowerCase()) ||
-                           video.channel.toLowerCase().includes(deferredSearchQuery.toLowerCase())
-      const matchesCategory = deferredCategory === 'all' || video.category === deferredCategory
+    return mockVideos.filter((video) => {
+      const matchesSearch =
+        video.title.toLowerCase().includes(deferredSearchQuery.toLowerCase()) ||
+        video.channel.toLowerCase().includes(deferredSearchQuery.toLowerCase())
+      const matchesCategory =
+        deferredCategory === 'all' || video.category === deferredCategory
       return matchesSearch && matchesCategory
     })
   }, [deferredSearchQuery, deferredCategory])
@@ -267,12 +290,13 @@ const ViewTransision: React.FC = () => {
     <Page.Container>
       <div className="min-h-screen bg-gray-50 py-8">
         <div className="container mx-auto px-4">
-          <header className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-gray-800 mb-4">
+          <header className="mb-8 text-center">
+            <h1 className="mb-4 text-4xl font-bold text-gray-800">
               YouTube Video Explorer
             </h1>
-            <p className="text-lg text-gray-600 mb-8">
-              Experience smooth View Transitions while filtering and exploring videos
+            <p className="mb-8 text-lg text-gray-600">
+              Experience smooth View Transitions while filtering and exploring
+              videos
             </p>
           </header>
 
@@ -284,7 +308,7 @@ const ViewTransision: React.FC = () => {
                 placeholder="Search videos..."
                 value={searchQuery}
                 onChange={(e) => handleSearch(e.target.value)}
-                className={`w-full max-w-md px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 ${styles['search-input']}`}
+                className={`w-full max-w-md rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none ${styles['search-input']}`}
               />
             </div>
 
@@ -294,7 +318,7 @@ const ViewTransision: React.FC = () => {
                   <button
                     key={category}
                     onClick={() => handleCategoryChange(category)}
-                    className={`px-4 py-2 rounded-full text-sm font-medium ${styles['category-button']} ${
+                    className={`rounded-full px-4 py-2 text-sm font-medium ${styles['category-button']} ${
                       selectedCategory === category
                         ? `bg-blue-500 text-white ${styles.active}`
                         : 'bg-white text-gray-700 hover:bg-gray-100'
@@ -310,12 +334,15 @@ const ViewTransision: React.FC = () => {
           {/* Results Count */}
           <div className="mb-6 text-center">
             <p className="text-gray-600">
-              Showing {filteredVideos.length} video{filteredVideos.length !== 1 ? 's' : ''}
+              Showing {filteredVideos.length} video
+              {filteredVideos.length !== 1 ? 's' : ''}
             </p>
           </div>
 
           {/* Video Grid */}
-          <div className={`${styles['video-grid']} grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6`}>
+          <div
+            className={`${styles['video-grid']} grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4`}
+          >
             {filteredVideos.map((video) => (
               <VideoCard
                 key={video.id}
@@ -327,9 +354,13 @@ const ViewTransision: React.FC = () => {
 
           {/* No Results */}
           {filteredVideos.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-xl text-gray-500">No videos found matching your criteria</p>
-              <p className="text-gray-400 mt-2">Try adjusting your search or filter</p>
+            <div className="py-12 text-center">
+              <p className="text-xl text-gray-500">
+                No videos found matching your criteria
+              </p>
+              <p className="mt-2 text-gray-400">
+                Try adjusting your search or filter
+              </p>
             </div>
           )}
         </div>

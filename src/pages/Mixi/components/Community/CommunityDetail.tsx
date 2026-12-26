@@ -1,7 +1,6 @@
-
-
 import { ArrowLeft, Plus, Users, MessageSquare } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 
@@ -33,7 +32,9 @@ const CommunityDetail: React.FC<CommunityDetailProps> = ({
 }) => {
   const [showThreadCreator, setShowThreadCreator] = useState(false)
 
-  const selectedThread = selectedThreadId ? threads.find((t) => t.id === selectedThreadId) : null
+  const selectedThread = selectedThreadId
+    ? threads.find((t) => t.id === selectedThreadId)
+    : null
 
   if (selectedThread) {
     return (
@@ -41,41 +42,45 @@ const CommunityDetail: React.FC<CommunityDetailProps> = ({
         thread={selectedThread}
         onBack={() => onSelectThread('')}
         onCommentAdd={(content) => onCommentAdd(selectedThread.id, content)}
-        onReplyAdd={(commentId, content) => onReplyAdd(selectedThread.id, commentId, content)}
+        onReplyAdd={(commentId, content) =>
+          onReplyAdd(selectedThread.id, commentId, content)
+        }
       />
     )
   }
 
   return (
-    <div className="w-full max-w-3xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-3xl space-y-6">
       {/* Header */}
       <div className="flex items-start gap-4">
         <button
           onClick={onBack}
-          className="p-2 rounded-lg hover:bg-muted transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center flex-shrink-0"
+          className="hover:bg-muted flex min-h-[44px] min-w-[44px] flex-shrink-0 items-center justify-center rounded-lg p-2 transition-colors"
         >
-          <ArrowLeft className="w-5 h-5 text-muted-foreground" />
+          <ArrowLeft className="text-muted-foreground h-5 w-5" />
         </button>
         <div className="flex-1">
-          <div className="flex items-center gap-3 mb-2">
+          <div className="mb-2 flex items-center gap-3">
             <div className="text-4xl">{community.icon || '👥'}</div>
             <div>
-              <h2 className="text-2xl font-bold text-foreground">{community.name}</h2>
+              <h2 className="text-foreground text-2xl font-bold">
+                {community.name}
+              </h2>
               {community.category && (
-                <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">
+                <span className="text-muted-foreground bg-muted rounded px-2 py-1 text-xs">
                   {community.category}
                 </span>
               )}
             </div>
           </div>
           <p className="text-muted-foreground mb-4">{community.description}</p>
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
+          <div className="text-muted-foreground flex items-center gap-4 text-sm">
             <div className="flex items-center gap-1">
-              <Users className="w-4 h-4" />
+              <Users className="h-4 w-4" />
               <span>{community.memberCount} members</span>
             </div>
             <div className="flex items-center gap-1">
-              <MessageSquare className="w-4 h-4" />
+              <MessageSquare className="h-4 w-4" />
               <span>{community.threadCount} threads</span>
             </div>
           </div>
@@ -90,7 +95,7 @@ const CommunityDetail: React.FC<CommunityDetailProps> = ({
             size="lg"
             className="min-h-[44px]"
           >
-            <Plus className="w-5 h-5 mr-2" />
+            <Plus className="mr-2 h-5 w-5" />
             New Thread
           </Button>
         </div>
@@ -109,10 +114,10 @@ const CommunityDetail: React.FC<CommunityDetailProps> = ({
 
       {/* Threads List */}
       {threads.length === 0 ? (
-        <div className="text-center py-12 text-muted-foreground">
-          <MessageSquare className="w-12 h-12 mx-auto mb-4 opacity-50" />
+        <div className="text-muted-foreground py-12 text-center">
+          <MessageSquare className="mx-auto mb-4 h-12 w-12 opacity-50" />
           <p className="text-lg">No threads yet</p>
-          <p className="text-sm mt-2">
+          <p className="mt-2 text-sm">
             {community.isMember
               ? 'Start the first discussion thread!'
               : 'Join this community to start discussions'}
@@ -121,7 +126,11 @@ const CommunityDetail: React.FC<CommunityDetailProps> = ({
       ) : (
         <div className="space-y-3">
           {threads.map((thread) => (
-            <ThreadCard key={thread.id} thread={thread} onClick={() => onSelectThread(thread.id)} />
+            <ThreadCard
+              key={thread.id}
+              thread={thread}
+              onClick={() => onSelectThread(thread.id)}
+            />
           ))}
         </div>
       )}
@@ -130,4 +139,3 @@ const CommunityDetail: React.FC<CommunityDetailProps> = ({
 }
 
 export default CommunityDetail
-

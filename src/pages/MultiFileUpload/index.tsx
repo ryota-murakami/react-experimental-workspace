@@ -1,7 +1,8 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import axios from 'axios'
 import { Image, FileText, X } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 

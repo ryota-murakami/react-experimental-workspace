@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 
 import ConversationList from './ConversationList'
 import ConversationThread from './ConversationThread'
@@ -13,7 +13,7 @@ interface MessagesProps {
     conversationId: string,
     content: string,
     images?: string[],
-    links?: Array<{ url: string; title: string }>
+    links?: Array<{ url: string; title: string }>,
   ) => void
   onCreateConversation?: () => void
   currentUserId: string
@@ -58,4 +58,3 @@ const Messages: React.FC<MessagesProps> = ({
 }
 
 export default Messages
-

@@ -1,8 +1,8 @@
 import { Plus, X } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
-
 
 interface HobbiesEditorProps {
   hobbies: string[]
@@ -47,15 +47,15 @@ const HobbiesEditor: React.FC<HobbiesEditorProps> = ({
         {hobbies.map((hobby) => (
           <span
             key={hobby}
-            className="inline-flex items-center gap-2 px-3 py-1.5 bg-primary/10 text-primary rounded-full text-sm font-medium"
+            className="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium"
           >
             {hobby}
             <button
               onClick={() => handleRemove(hobby)}
-              className="hover:bg-primary/20 rounded-full p-0.5 transition-colors min-w-[20px] min-h-[20px] flex items-center justify-center"
+              className="hover:bg-primary/20 flex min-h-[20px] min-w-[20px] items-center justify-center rounded-full p-0.5 transition-colors"
               aria-label={`Remove ${hobby}`}
             >
-              <X className="w-3 h-3" />
+              <X className="h-3 w-3" />
             </button>
           </span>
         ))}
@@ -69,7 +69,7 @@ const HobbiesEditor: React.FC<HobbiesEditorProps> = ({
             onKeyDown={handleKeyDown}
             placeholder="Add a hobby..."
             maxLength={30}
-            className="flex-1 px-3 py-2 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-sm min-h-[44px]"
+            className="border-input bg-background text-foreground placeholder:text-muted-foreground focus:ring-ring min-h-[44px] flex-1 rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:ring-offset-2 focus:outline-none"
           />
           <Button
             type="button"
@@ -78,16 +78,17 @@ const HobbiesEditor: React.FC<HobbiesEditorProps> = ({
             size="lg"
             className="min-h-[44px] min-w-[44px] px-4"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="h-4 w-4" />
           </Button>
         </div>
       )}
       {hobbies.length >= maxHobbies && (
-        <p className="text-xs text-muted-foreground">Maximum {maxHobbies} hobbies reached</p>
+        <p className="text-muted-foreground text-xs">
+          Maximum {maxHobbies} hobbies reached
+        </p>
       )}
     </div>
   )
 }
 
 export default HobbiesEditor
-

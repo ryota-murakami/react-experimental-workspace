@@ -1,5 +1,6 @@
 import { Send } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -9,7 +10,9 @@ import type { StatusUpdate } from './types'
 const MAX_LENGTH = 280
 
 interface StatusCreatorProps {
-  onCreate: (status: Omit<StatusUpdate, 'id' | 'createdAt' | 'likes' | 'liked'>) => void
+  onCreate: (
+    status: Omit<StatusUpdate, 'id' | 'createdAt' | 'likes' | 'liked'>,
+  ) => void
 }
 
 const StatusCreator: React.FC<StatusCreatorProps> = ({ onCreate }) => {
@@ -37,15 +40,15 @@ const StatusCreator: React.FC<StatusCreatorProps> = ({ onCreate }) => {
   }
 
   return (
-    <div className="bg-card rounded-xl shadow-sm border border-border p-4">
+    <div className="bg-card border-border rounded-xl border p-4 shadow-sm">
       <form onSubmit={handleSubmit}>
         <div className="flex items-start gap-3">
           <img
             src="https://api.dicebear.com/7.x/avataaars/svg?seed=You"
             alt="Your avatar"
-            className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+            className="h-10 w-10 flex-shrink-0 rounded-full object-cover"
           />
-          <div className="flex-1 min-w-0">
+          <div className="min-w-0 flex-1">
             <textarea
               value={content}
               onChange={(e) => {
@@ -55,16 +58,16 @@ const StatusCreator: React.FC<StatusCreatorProps> = ({ onCreate }) => {
               }}
               onFocus={() => setIsExpanded(true)}
               placeholder="What's happening?"
-              className="w-full resize-none overflow-hidden bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-none text-base min-h-[44px] py-2"
+              className="text-foreground placeholder:text-muted-foreground min-h-[44px] w-full resize-none overflow-hidden bg-transparent py-2 text-base focus:outline-none"
               rows={isExpanded ? 3 : 1}
             />
             {isExpanded && (
               <div className="mt-2 flex items-center justify-between">
                 <span
                   className={cn(
-                    'text-xs text-muted-foreground',
+                    'text-muted-foreground text-xs',
                     isNearLimit && 'text-warning',
-                    remainingChars < 0 && 'text-destructive'
+                    remainingChars < 0 && 'text-destructive',
                   )}
                 >
                   {remainingChars} characters remaining
@@ -75,7 +78,7 @@ const StatusCreator: React.FC<StatusCreatorProps> = ({ onCreate }) => {
                   size="sm"
                   className="min-h-[36px]"
                 >
-                  <Send className="w-4 h-4 mr-2" />
+                  <Send className="mr-2 h-4 w-4" />
                   Post
                 </Button>
               </div>
@@ -88,4 +91,3 @@ const StatusCreator: React.FC<StatusCreatorProps> = ({ onCreate }) => {
 }
 
 export default StatusCreator
-
