@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import { ContextMenuItem, useContextMenu } from 'use-context-menu'
 
 import Header from '@/components/Header'

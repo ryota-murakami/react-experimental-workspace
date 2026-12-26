@@ -1,8 +1,8 @@
 import { Reply } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
-
 
 import type { Comment } from './DiaryFeed'
 
@@ -45,21 +45,27 @@ const CommentThread: React.FC<CommentThreadProps> = ({ comment, onReply }) => {
         <img
           src={comment.author.avatar}
           alt={comment.author.name}
-          className="w-8 h-8 rounded-full object-cover flex-shrink-0"
+          className="h-8 w-8 flex-shrink-0 rounded-full object-cover"
         />
-        <div className="flex-1 min-w-0">
+        <div className="min-w-0 flex-1">
           <div className="bg-muted rounded-lg p-3">
-            <div className="flex items-center gap-2 mb-1">
-              <span className="font-semibold text-sm text-foreground">{comment.author.name}</span>
-              <time className="text-xs text-muted-foreground">{formatTime(comment.createdAt)}</time>
+            <div className="mb-1 flex items-center gap-2">
+              <span className="text-foreground text-sm font-semibold">
+                {comment.author.name}
+              </span>
+              <time className="text-muted-foreground text-xs">
+                {formatTime(comment.createdAt)}
+              </time>
             </div>
-            <p className="text-sm text-foreground leading-relaxed">{comment.content}</p>
+            <p className="text-foreground text-sm leading-relaxed">
+              {comment.content}
+            </p>
           </div>
           <button
             onClick={() => setShowReplyInput(!showReplyInput)}
-            className="mt-2 flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded min-h-[32px]"
+            className="text-muted-foreground hover:text-foreground mt-2 flex min-h-[32px] items-center gap-1 rounded px-2 py-1 text-xs transition-colors"
           >
-            <Reply className="w-3 h-3" />
+            <Reply className="h-3 w-3" />
             Reply
           </button>
 
@@ -71,7 +77,7 @@ const CommentThread: React.FC<CommentThreadProps> = ({ comment, onReply }) => {
                 value={replyContent}
                 onChange={(e) => setReplyContent(e.target.value)}
                 placeholder="Write a reply..."
-                className="flex-1 px-3 py-2 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 text-sm min-h-[36px]"
+                className="border-input bg-background text-foreground placeholder:text-muted-foreground focus:ring-ring min-h-[36px] flex-1 rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:ring-offset-2 focus:outline-none"
               />
               <Button
                 type="submit"
@@ -88,25 +94,27 @@ const CommentThread: React.FC<CommentThreadProps> = ({ comment, onReply }) => {
 
       {/* Replies */}
       {comment.replies && comment.replies.length > 0 && (
-        <div className="ml-11 space-y-3 pl-4 border-l-2 border-muted">
+        <div className="border-muted ml-11 space-y-3 border-l-2 pl-4">
           {comment.replies.map((reply) => (
             <div key={reply.id} className="flex gap-3">
               <img
                 src={reply.author.avatar}
                 alt={reply.author.name}
-                className="w-8 h-8 rounded-full object-cover flex-shrink-0"
+                className="h-8 w-8 flex-shrink-0 rounded-full object-cover"
               />
-              <div className="flex-1 min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="bg-muted rounded-lg p-3">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="font-semibold text-sm text-foreground">
+                  <div className="mb-1 flex items-center gap-2">
+                    <span className="text-foreground text-sm font-semibold">
                       {reply.author.name}
                     </span>
-                    <time className="text-xs text-muted-foreground">
+                    <time className="text-muted-foreground text-xs">
                       {formatTime(reply.createdAt)}
                     </time>
                   </div>
-                  <p className="text-sm text-foreground leading-relaxed">{reply.content}</p>
+                  <p className="text-foreground text-sm leading-relaxed">
+                    {reply.content}
+                  </p>
                 </div>
               </div>
             </div>
@@ -118,4 +126,3 @@ const CommentThread: React.FC<CommentThreadProps> = ({ comment, onReply }) => {
 }
 
 export default CommentThread
-

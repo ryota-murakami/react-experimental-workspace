@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 
 import PostCard from './PostCard'
 import PostCreator from './PostCreator'
@@ -34,7 +34,9 @@ export interface Comment {
 
 interface DiaryFeedProps {
   posts: Post[]
-  onPostCreate: (post: Omit<Post, 'id' | 'createdAt' | 'likes' | 'liked' | 'comments'>) => void
+  onPostCreate: (
+    post: Omit<Post, 'id' | 'createdAt' | 'likes' | 'liked' | 'comments'>,
+  ) => void
   onPostLike: (postId: string) => void
   onCommentAdd: (postId: string, content: string) => void
   onReplyAdd: (postId: string, commentId: string, content: string) => void
@@ -48,7 +50,7 @@ const DiaryFeed: React.FC<DiaryFeedProps> = ({
   onReplyAdd,
 }) => {
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-2xl space-y-6">
       {/* Post Creator */}
       <PostCreator onCreate={onPostCreate} />
 
@@ -60,15 +62,19 @@ const DiaryFeed: React.FC<DiaryFeedProps> = ({
             post={post}
             onLike={() => onPostLike(post.id)}
             onCommentAdd={(content) => onCommentAdd(post.id, content)}
-            onReplyAdd={(commentId, content) => onReplyAdd(post.id, commentId, content)}
+            onReplyAdd={(commentId, content) =>
+              onReplyAdd(post.id, commentId, content)
+            }
           />
         ))}
       </div>
 
       {posts.length === 0 && (
-        <div className="text-center py-12 text-muted-foreground">
+        <div className="text-muted-foreground py-12 text-center">
           <p className="text-lg">No posts yet</p>
-          <p className="text-sm mt-2">Start by creating your first diary entry!</p>
+          <p className="mt-2 text-sm">
+            Start by creating your first diary entry!
+          </p>
         </div>
       )}
     </div>
@@ -76,4 +82,3 @@ const DiaryFeed: React.FC<DiaryFeedProps> = ({
 }
 
 export default DiaryFeed
-

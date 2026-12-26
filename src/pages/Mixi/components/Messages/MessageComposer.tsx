@@ -1,15 +1,22 @@
 import { Image, Link as LinkIcon, Send } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 
-
 interface MessageComposerProps {
-  onSend: (content: string, images?: string[], links?: Array<{ url: string; title: string }>) => void
+  onSend: (
+    content: string,
+    images?: string[],
+    links?: Array<{ url: string; title: string }>,
+  ) => void
   disabled?: boolean
 }
 
-const MessageComposer: React.FC<MessageComposerProps> = ({ onSend, disabled }) => {
+const MessageComposer: React.FC<MessageComposerProps> = ({
+  onSend,
+  disabled,
+}) => {
   const [content, setContent] = useState('')
 
   const handleSubmit = (e: React.FormEvent): void => {
@@ -28,22 +35,25 @@ const MessageComposer: React.FC<MessageComposerProps> = ({ onSend, disabled }) =
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border-t border-border bg-card p-4">
+    <form
+      onSubmit={handleSubmit}
+      className="border-border bg-card border-t p-4"
+    >
       <div className="flex items-end gap-2">
-        <div className="flex gap-2 flex-shrink-0">
+        <div className="flex flex-shrink-0 gap-2">
           <button
             type="button"
-            className="p-2 rounded-lg hover:bg-muted transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+            className="hover:bg-muted flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 transition-colors"
             title="Add image"
           >
-            <Image className="w-5 h-5 text-muted-foreground" />
+            <Image className="text-muted-foreground h-5 w-5" />
           </button>
           <button
             type="button"
-            className="p-2 rounded-lg hover:bg-muted transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+            className="hover:bg-muted flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 transition-colors"
             title="Add link"
           >
-            <LinkIcon className="w-5 h-5 text-muted-foreground" />
+            <LinkIcon className="text-muted-foreground h-5 w-5" />
           </button>
         </div>
         <textarea
@@ -52,7 +62,7 @@ const MessageComposer: React.FC<MessageComposerProps> = ({ onSend, disabled }) =
           onKeyDown={handleKeyDown}
           placeholder="Type a message..."
           rows={1}
-          className="flex-1 px-4 py-2 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 resize-none min-h-[44px] max-h-32"
+          className="border-input bg-background text-foreground placeholder:text-muted-foreground focus:ring-ring max-h-32 min-h-[44px] flex-1 resize-none rounded-lg border px-4 py-2 focus:ring-2 focus:ring-offset-2 focus:outline-none"
         />
         <Button
           type="submit"
@@ -60,7 +70,7 @@ const MessageComposer: React.FC<MessageComposerProps> = ({ onSend, disabled }) =
           size="lg"
           className="min-h-[44px] min-w-[44px] px-4"
         >
-          <Send className="w-5 h-5" />
+          <Send className="h-5 w-5" />
         </Button>
       </div>
     </form>
@@ -68,4 +78,3 @@ const MessageComposer: React.FC<MessageComposerProps> = ({ onSend, disabled }) =
 }
 
 export default MessageComposer
-

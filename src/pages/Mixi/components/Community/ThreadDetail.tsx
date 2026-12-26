@@ -1,5 +1,6 @@
 import { ArrowLeft, Pin, Lock, Reply } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 
@@ -47,37 +48,39 @@ const ThreadDetail: React.FC<ThreadDetailProps> = ({
   }
 
   return (
-    <div className="w-full max-w-3xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-3xl space-y-6">
       {/* Back Button */}
       <button
         onClick={onBack}
-        className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors min-h-[44px]"
+        className="text-muted-foreground hover:text-foreground flex min-h-[44px] items-center gap-2 transition-colors"
       >
-        <ArrowLeft className="w-5 h-5" />
+        <ArrowLeft className="h-5 w-5" />
         <span>Back to threads</span>
       </button>
 
       {/* Thread */}
-      <article className="bg-card rounded-xl shadow-sm border border-border overflow-hidden">
+      <article className="bg-card border-border overflow-hidden rounded-xl border shadow-sm">
         {/* Header */}
         <div className="p-6 pb-4">
-          <div className="flex items-start gap-4 mb-4">
+          <div className="mb-4 flex items-start gap-4">
             <img
               src={thread.author.avatar}
               alt={thread.author.name}
-              className="w-12 h-12 rounded-full object-cover"
+              className="h-12 w-12 rounded-full object-cover"
             />
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-2">
+            <div className="min-w-0 flex-1">
+              <div className="mb-2 flex items-center gap-2">
                 {thread.pinned && (
-                  <Pin className="w-4 h-4 text-primary fill-current" />
+                  <Pin className="text-primary h-4 w-4 fill-current" />
                 )}
                 {thread.locked && (
-                  <Lock className="w-4 h-4 text-muted-foreground" />
+                  <Lock className="text-muted-foreground h-4 w-4" />
                 )}
-                <h1 className="text-2xl font-bold text-foreground">{thread.title}</h1>
+                <h1 className="text-foreground text-2xl font-bold">
+                  {thread.title}
+                </h1>
               </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <div className="text-muted-foreground flex items-center gap-2 text-sm">
                 <span className="font-medium">{thread.author.name}</span>
                 <span>·</span>
                 <time>{formatTime(thread.createdAt)}</time>
@@ -88,13 +91,15 @@ const ThreadDetail: React.FC<ThreadDetailProps> = ({
 
         {/* Content */}
         <div className="px-6 pb-6">
-          <p className="text-foreground leading-relaxed whitespace-pre-wrap">{thread.content}</p>
+          <p className="text-foreground leading-relaxed whitespace-pre-wrap">
+            {thread.content}
+          </p>
         </div>
 
         {/* Comments Section */}
-        <div className="px-6 py-4 border-t border-border">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-foreground">
+        <div className="border-border border-t px-6 py-4">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-foreground text-lg font-semibold">
               Comments ({thread.commentCount})
             </h2>
             {!thread.locked && (
@@ -103,7 +108,7 @@ const ThreadDetail: React.FC<ThreadDetailProps> = ({
                 size="sm"
                 className="min-h-[44px]"
               >
-                <Reply className="w-4 h-4 mr-2" />
+                <Reply className="mr-2 h-4 w-4" />
                 Add Comment
               </Button>
             )}
@@ -118,9 +123,14 @@ const ThreadDetail: React.FC<ThreadDetailProps> = ({
                   value={commentInput}
                   onChange={(e) => setCommentInput(e.target.value)}
                   placeholder="Write a comment..."
-                  className="flex-1 px-4 py-2 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 min-h-[44px]"
+                  className="border-input bg-background text-foreground placeholder:text-muted-foreground focus:ring-ring min-h-[44px] flex-1 rounded-lg border px-4 py-2 focus:ring-2 focus:ring-offset-2 focus:outline-none"
                 />
-                <Button type="submit" disabled={!commentInput.trim()} size="lg" className="min-h-[44px]">
+                <Button
+                  type="submit"
+                  disabled={!commentInput.trim()}
+                  size="lg"
+                  className="min-h-[44px]"
+                >
                   Post
                 </Button>
               </div>
@@ -139,7 +149,7 @@ const ThreadDetail: React.FC<ThreadDetailProps> = ({
               ))}
             </div>
           ) : (
-            <div className="text-center py-8 text-muted-foreground">
+            <div className="text-muted-foreground py-8 text-center">
               <p>No comments yet. Be the first to comment!</p>
             </div>
           )}
@@ -150,4 +160,3 @@ const ThreadDetail: React.FC<ThreadDetailProps> = ({
 }
 
 export default ThreadDetail
-

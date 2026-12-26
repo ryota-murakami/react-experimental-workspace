@@ -1,5 +1,6 @@
 import { Search, UserPlus } from 'lucide-react'
-import React, { useState, useEffect } from 'react'
+import type React from 'react'
+import { useState, useEffect } from 'react'
 
 import FriendCard from './FriendCard'
 import type { FriendStatus, User } from './types'
@@ -7,7 +8,9 @@ import type { FriendStatus, User } from './types'
 interface FriendSearchProps {
   onAddFriend: (userId: string) => void
   onCancelRequest: (userId: string) => void
-  searchUsers: (query: string) => Promise<{ users: (User & { friendStatus: FriendStatus })[] }>
+  searchUsers: (
+    query: string,
+  ) => Promise<{ users: (User & { friendStatus: FriendStatus })[] }>
 }
 
 const FriendSearch: React.FC<FriendSearchProps> = ({
@@ -16,7 +19,9 @@ const FriendSearch: React.FC<FriendSearchProps> = ({
   searchUsers,
 }) => {
   const [query, setQuery] = useState('')
-  const [results, setResults] = useState<(User & { friendStatus: FriendStatus })[]>([])
+  const [results, setResults] = useState<
+    (User & { friendStatus: FriendStatus })[]
+  >([])
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
@@ -51,7 +56,7 @@ const FriendSearch: React.FC<FriendSearchProps> = ({
     onCancelRequest(userId)
     // Update status in results
     setResults((prev) =>
-      prev.map((u) => (u.id === userId ? { ...u, friendStatus: 'none' } : u))
+      prev.map((u) => (u.id === userId ? { ...u, friendStatus: 'none' } : u)),
     )
   }
 
@@ -59,41 +64,45 @@ const FriendSearch: React.FC<FriendSearchProps> = ({
     <div className="space-y-4">
       {/* Search Input */}
       <div className="relative">
-        <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+        <Search className="text-muted-foreground absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 transform" />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search for people..."
-          className="w-full pl-12 pr-4 py-3 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 min-h-[44px]"
+          className="border-input bg-background text-foreground placeholder:text-muted-foreground focus:ring-ring min-h-[44px] w-full rounded-lg border py-3 pr-4 pl-12 focus:ring-2 focus:ring-offset-2 focus:outline-none"
         />
       </div>
 
       {/* Results */}
       {loading && (
-        <div className="text-center py-8 text-muted-foreground">
+        <div className="text-muted-foreground py-8 text-center">
           <p>Searching...</p>
         </div>
       )}
 
       {!loading && query.trim() && results.length === 0 && (
-        <div className="text-center py-8 text-muted-foreground">
-          <UserPlus className="w-12 h-12 mx-auto mb-4 opacity-50" />
+        <div className="text-muted-foreground py-8 text-center">
+          <UserPlus className="mx-auto mb-4 h-12 w-12 opacity-50" />
           <p>No users found</p>
         </div>
       )}
 
       {!loading && results.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {results.map((user) => (
             <FriendCard
               key={user.id}
               user={user}
               onAddFriend={
-                user.friendStatus === 'none' ? (): void => handleAddFriend(user.id) : undefined
+                user.friendStatus === 'none'
+                  ? (): void => handleAddFriend(user.id)
+                  : undefined
               }
               onCancelRequest={
-                user.friendStatus === 'pending_sent' ? (): void => handleCancelRequest(user.id) : undefined
+                user.friendStatus === 'pending_sent'
+                  ? (): void => handleCancelRequest(user.id)
+                  : undefined
               }
               showMutualFriends
             />
@@ -102,10 +111,10 @@ const FriendSearch: React.FC<FriendSearchProps> = ({
       )}
 
       {!query.trim() && (
-        <div className="text-center py-12 text-muted-foreground">
-          <Search className="w-12 h-12 mx-auto mb-4 opacity-50" />
+        <div className="text-muted-foreground py-12 text-center">
+          <Search className="mx-auto mb-4 h-12 w-12 opacity-50" />
           <p className="text-lg">Find Friends</p>
-          <p className="text-sm mt-2">Search for people by name or interests</p>
+          <p className="mt-2 text-sm">Search for people by name or interests</p>
         </div>
       )}
     </div>
@@ -113,4 +122,3 @@ const FriendSearch: React.FC<FriendSearchProps> = ({
 }
 
 export default FriendSearch
-

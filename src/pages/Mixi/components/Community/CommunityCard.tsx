@@ -1,5 +1,5 @@
 import { Users, MessageSquare, ArrowRight } from 'lucide-react'
-import React from 'react'
+import type React from 'react'
 
 import { Button } from '@/components/ui/button'
 
@@ -12,7 +12,12 @@ interface CommunityCardProps {
   onClick: () => void
 }
 
-const CommunityCard: React.FC<CommunityCardProps> = ({ community, onJoin, onLeave, onClick }) => {
+const CommunityCard: React.FC<CommunityCardProps> = ({
+  community,
+  onJoin,
+  onLeave,
+  onClick,
+}) => {
   const handleKeyDown = (e: React.KeyboardEvent): void => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
@@ -22,19 +27,21 @@ const CommunityCard: React.FC<CommunityCardProps> = ({ community, onJoin, onLeav
 
   return (
     <div
-      className="bg-card rounded-xl shadow-sm border border-border p-6 hover:shadow-md transition-shadow cursor-pointer"
+      className="bg-card border-border cursor-pointer rounded-xl border p-6 shadow-sm transition-shadow hover:shadow-md"
       onClick={onClick}
       onKeyDown={handleKeyDown}
       role="button"
       tabIndex={0}
     >
       {/* Header */}
-      <div className="flex items-start gap-4 mb-4">
-        <div className="text-4xl flex-shrink-0">{community.icon || '👥'}</div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-lg text-foreground mb-1">{community.name}</h3>
+      <div className="mb-4 flex items-start gap-4">
+        <div className="flex-shrink-0 text-4xl">{community.icon || '👥'}</div>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-foreground mb-1 text-lg font-semibold">
+            {community.name}
+          </h3>
           {community.category && (
-            <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">
+            <span className="text-muted-foreground bg-muted rounded px-2 py-1 text-xs">
               {community.category}
             </span>
           )}
@@ -42,22 +49,24 @@ const CommunityCard: React.FC<CommunityCardProps> = ({ community, onJoin, onLeav
       </div>
 
       {/* Description */}
-      <p className="text-sm text-muted-foreground mb-4 line-clamp-2">{community.description}</p>
+      <p className="text-muted-foreground mb-4 line-clamp-2 text-sm">
+        {community.description}
+      </p>
 
       {/* Stats */}
-      <div className="flex items-center gap-4 mb-4 text-sm text-muted-foreground">
+      <div className="text-muted-foreground mb-4 flex items-center gap-4 text-sm">
         <div className="flex items-center gap-1">
-          <Users className="w-4 h-4" />
+          <Users className="h-4 w-4" />
           <span>{community.memberCount}</span>
         </div>
         <div className="flex items-center gap-1">
-          <MessageSquare className="w-4 h-4" />
+          <MessageSquare className="h-4 w-4" />
           <span>{community.threadCount}</span>
         </div>
       </div>
 
       {/* Actions */}
-      <div className="flex items-center gap-2 pt-4 border-t border-border">
+      <div className="border-border flex items-center gap-2 border-t pt-4">
         {community.isMember ? (
           <>
             <Button
@@ -67,7 +76,7 @@ const CommunityCard: React.FC<CommunityCardProps> = ({ community, onJoin, onLeav
                 e.stopPropagation()
                 onLeave()
               }}
-              className="flex-1 min-h-[44px]"
+              className="min-h-[44px] flex-1"
             >
               Leave
             </Button>
@@ -79,7 +88,7 @@ const CommunityCard: React.FC<CommunityCardProps> = ({ community, onJoin, onLeav
               }}
               className="min-h-[44px]"
             >
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="h-4 w-4" />
             </Button>
           </>
         ) : (
@@ -89,7 +98,7 @@ const CommunityCard: React.FC<CommunityCardProps> = ({ community, onJoin, onLeav
               e.stopPropagation()
               onJoin()
             }}
-            className="flex-1 min-h-[44px]"
+            className="min-h-[44px] flex-1"
           >
             Join
           </Button>
@@ -100,4 +109,3 @@ const CommunityCard: React.FC<CommunityCardProps> = ({ community, onJoin, onLeav
 }
 
 export default CommunityCard
-

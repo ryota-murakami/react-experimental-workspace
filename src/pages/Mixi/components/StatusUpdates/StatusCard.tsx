@@ -1,5 +1,5 @@
 import { Heart } from 'lucide-react'
-import React from 'react'
+import type React from 'react'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -28,19 +28,23 @@ const StatusCard: React.FC<StatusCardProps> = ({ status, onLike }) => {
   }
 
   return (
-    <div className="bg-card rounded-lg border border-border p-4 hover:shadow-md transition-shadow">
+    <div className="bg-card border-border rounded-lg border p-4 transition-shadow hover:shadow-md">
       <div className="flex items-start gap-3">
         <img
           src={status.author.avatar}
           alt={status.author.name}
-          className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+          className="h-10 w-10 flex-shrink-0 rounded-full object-cover"
         />
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <h3 className="font-semibold text-foreground">{status.author.name}</h3>
-            <time className="text-xs text-muted-foreground">{formatTime(status.createdAt)}</time>
+        <div className="min-w-0 flex-1">
+          <div className="mb-1 flex items-center gap-2">
+            <h3 className="text-foreground font-semibold">
+              {status.author.name}
+            </h3>
+            <time className="text-muted-foreground text-xs">
+              {formatTime(status.createdAt)}
+            </time>
           </div>
-          <p className="text-foreground leading-relaxed whitespace-pre-wrap mb-3">
+          <p className="text-foreground mb-3 leading-relaxed whitespace-pre-wrap">
             {status.content}
           </p>
           <div className="flex items-center gap-4">
@@ -49,12 +53,16 @@ const StatusCard: React.FC<StatusCardProps> = ({ status, onLike }) => {
               size="sm"
               onClick={onLike}
               className={cn(
-                'flex items-center gap-1 px-3 py-2 rounded-lg min-h-[36px]',
-                status.liked && 'text-red-500 hover:text-red-600'
+                'flex min-h-[36px] items-center gap-1 rounded-lg px-3 py-2',
+                status.liked && 'text-red-500 hover:text-red-600',
               )}
             >
-              <Heart className={cn('w-4 h-4', status.liked && 'fill-current')} />
-              {status.likes > 0 && <span className="text-sm">{status.likes}</span>}
+              <Heart
+                className={cn('h-4 w-4', status.liked && 'fill-current')}
+              />
+              {status.likes > 0 && (
+                <span className="text-sm">{status.likes}</span>
+              )}
             </Button>
           </div>
         </div>
@@ -64,4 +72,3 @@ const StatusCard: React.FC<StatusCardProps> = ({ status, onLike }) => {
 }
 
 export default StatusCard
-

@@ -132,6 +132,11 @@ The project uses **multiple styling approaches intentionally** to demonstrate di
 - **Code splitting**: Automatic route-based splitting via lazy loading
 - **Development mode**: Fast refresh with SWC compilation
 
+#### TypeScript 7 / lint setup
+- `typescript` is intentionally aliased to `npm:@typescript/typescript6` so typescript-eslint can use the TypeScript 6 API.
+- TypeScript 7 is installed as `@typescript/native` (an alias of `typescript@7.x`); `pnpm typecheck` uses TypeScript 7, while `pnpm exec tsc6` is available for TypeScript 6.
+- TypeScript 7 removed `baseUrl`; `tsconfig.json` uses `paths` only.
+
 #### MSW Integration Pattern
 The MSW (Mock Service Worker) integration is critical for development:
 1. Worker starts in `src/main.tsx` before React renders
@@ -149,7 +154,6 @@ This is a single Vite + React 19 SPA; all API traffic is mocked in-browser by MS
 
 ### Known pre-existing breakages (verified 2026-11-29 — do not treat as environment problems, do not "fix" as part of setup)
 
-- **`pnpm lint` and `pnpm typecheck` fail on `main`** (reproduced by CI: Lint + Typecheck red, Build green). Causes: TypeScript 7 removed the `baseUrl` tsconfig option, and `@typescript-eslint` 8.x is incompatible with TypeScript 7. `pnpm build` still succeeds.
 - **Several experiment pages crash at runtime** with `classed.header is not a function` because `src/components/Header.ts` uses `classed-components@2.x`, which is broken with the current React 19 / Vite 8 bundle. Affected routes include `/mixi`, `/useoptimistic`, `/dateform`, `/imageupload`, `/arrayform`, `/contextmenu`, `/multi-file-upload`, `/windowOpen`, `/urlparams`, `/sandbox`, `/tailwindlineclamp`. `pnpm build` does not catch these because the bundler never executes the code.
 - The `/search` experiment fetches the absolute `http://localhost:3000/api/search`, but the MSW handler is registered for the relative `/api/search` (origin `:5173`), so the search request is not mocked and fails with `ERR_CONNECTION_REFUSED`.
 - Some `e2e` specs (`toppage`, `mui-migration`, `tailwind-line-clamp`) are **stale** and fail because the landing-page labels/pages changed; `context.spec.ts` passes. e2e is not part of CI.

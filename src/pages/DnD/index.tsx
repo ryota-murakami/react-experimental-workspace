@@ -1,4 +1,5 @@
-import React, { useReducer } from 'react'
+import type React from 'react'
+import { useReducer } from 'react'
 
 import DropZone from './DropZone'
 import Icon from './Icon'

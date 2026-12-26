@@ -1,5 +1,6 @@
 import Button from '@mui/material/Button'
-import React, { Component, Fragment } from 'react'
+import { Component, Fragment } from 'react'
+import type React from 'react'
 import type { ReactElement } from 'react'
 
 import {

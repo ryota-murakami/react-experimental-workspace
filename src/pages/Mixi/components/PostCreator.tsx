@@ -1,5 +1,6 @@
 import { Image, Link as LinkIcon, Lock, Users, Globe } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -9,7 +10,9 @@ import type { Post } from './DiaryFeed'
 type Visibility = 'public' | 'friends' | 'specific'
 
 interface PostCreatorProps {
-  onCreate: (post: Omit<Post, 'id' | 'createdAt' | 'likes' | 'liked' | 'comments'>) => void
+  onCreate: (
+    post: Omit<Post, 'id' | 'createdAt' | 'likes' | 'liked' | 'comments'>,
+  ) => void
 }
 
 const PostCreator: React.FC<PostCreatorProps> = ({ onCreate }) => {
@@ -35,14 +38,22 @@ const PostCreator: React.FC<PostCreatorProps> = ({ onCreate }) => {
     setIsExpanded(false)
   }
 
-  const visibilityOptions: Array<{ value: Visibility; label: string; icon: React.ReactNode }> = [
-    { value: 'public', label: 'Public', icon: <Globe className="w-4 h-4" /> },
-    { value: 'friends', label: 'Friends', icon: <Users className="w-4 h-4" /> },
-    { value: 'specific', label: 'Specific', icon: <Lock className="w-4 h-4" /> },
+  const visibilityOptions: Array<{
+    value: Visibility
+    label: string
+    icon: React.ReactNode
+  }> = [
+    { value: 'public', label: 'Public', icon: <Globe className="h-4 w-4" /> },
+    { value: 'friends', label: 'Friends', icon: <Users className="h-4 w-4" /> },
+    {
+      value: 'specific',
+      label: 'Specific',
+      icon: <Lock className="h-4 w-4" />,
+    },
   ]
 
   return (
-    <div className="bg-card rounded-xl shadow-sm border border-border p-6">
+    <div className="bg-card border-border rounded-xl border p-6 shadow-sm">
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Textarea */}
         <textarea
@@ -50,14 +61,14 @@ const PostCreator: React.FC<PostCreatorProps> = ({ onCreate }) => {
           onChange={(e) => setContent(e.target.value)}
           onFocus={() => setIsExpanded(true)}
           placeholder="What's on your mind?"
-          className="w-full min-h-[100px] p-4 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 resize-none text-base leading-relaxed"
+          className="border-input bg-background text-foreground placeholder:text-muted-foreground focus:ring-ring min-h-[100px] w-full resize-none rounded-lg border p-4 text-base leading-relaxed focus:ring-2 focus:ring-offset-2 focus:outline-none"
           rows={isExpanded ? 4 : 3}
         />
 
         {/* Visibility Selector */}
         {isExpanded && (
           <div className="flex items-center gap-2">
-            <span className="text-sm text-muted-foreground">Visibility:</span>
+            <span className="text-muted-foreground text-sm">Visibility:</span>
             <div className="flex gap-2">
               {visibilityOptions.map((option) => (
                 <button
@@ -65,10 +76,10 @@ const PostCreator: React.FC<PostCreatorProps> = ({ onCreate }) => {
                   type="button"
                   onClick={() => setVisibility(option.value)}
                   className={cn(
-                    'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors min-h-[44px]',
+                    'flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors',
                     visibility === option.value
                       ? 'bg-primary text-primary-foreground'
-                      : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                      : 'bg-muted text-muted-foreground hover:bg-muted/80',
                   )}
                 >
                   {option.icon}
@@ -81,24 +92,29 @@ const PostCreator: React.FC<PostCreatorProps> = ({ onCreate }) => {
 
         {/* Action Buttons */}
         {isExpanded && (
-          <div className="flex items-center justify-between pt-2 border-t border-border">
+          <div className="border-border flex items-center justify-between border-t pt-2">
             <div className="flex gap-2">
               <button
                 type="button"
-                className="p-3 rounded-lg hover:bg-muted transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="hover:bg-muted flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-3 transition-colors"
                 title="Add image"
               >
-                <Image className="w-5 h-5 text-muted-foreground" />
+                <Image className="text-muted-foreground h-5 w-5" />
               </button>
               <button
                 type="button"
-                className="p-3 rounded-lg hover:bg-muted transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="hover:bg-muted flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-3 transition-colors"
                 title="Add link"
               >
-                <LinkIcon className="w-5 h-5 text-muted-foreground" />
+                <LinkIcon className="text-muted-foreground h-5 w-5" />
               </button>
             </div>
-            <Button type="submit" disabled={!content.trim()} size="lg" className="min-h-[44px] px-6">
+            <Button
+              type="submit"
+              disabled={!content.trim()}
+              size="lg"
+              className="min-h-[44px] px-6"
+            >
               Post
             </Button>
           </div>
@@ -109,4 +125,3 @@ const PostCreator: React.FC<PostCreatorProps> = ({ onCreate }) => {
 }
 
 export default PostCreator
-

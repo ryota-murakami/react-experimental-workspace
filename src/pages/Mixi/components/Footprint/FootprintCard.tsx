@@ -1,5 +1,5 @@
 import { X, Eye } from 'lucide-react'
-import React from 'react'
+import type React from 'react'
 
 import type { Footprint } from './types'
 
@@ -30,33 +30,35 @@ const FootprintCard: React.FC<FootprintCardProps> = ({
   }
 
   return (
-    <div className="bg-card rounded-lg border border-border p-4 hover:shadow-md transition-shadow">
+    <div className="bg-card border-border rounded-lg border p-4 transition-shadow hover:shadow-md">
       <div className="flex items-center gap-4">
         <img
           src={footprint.visitor.avatar}
           alt={footprint.visitor.name}
-          className="w-12 h-12 rounded-full object-cover flex-shrink-0"
+          className="h-12 w-12 flex-shrink-0 rounded-full object-cover"
         />
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <h3 className="font-semibold text-foreground">{footprint.visitor.name}</h3>
+        <div className="min-w-0 flex-1">
+          <div className="mb-1 flex items-center gap-2">
+            <h3 className="text-foreground font-semibold">
+              {footprint.visitor.name}
+            </h3>
             {showVisitCount && footprint.visitCount > 1 && (
-              <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded">
+              <span className="text-muted-foreground bg-muted rounded px-2 py-0.5 text-xs">
                 {footprint.visitCount} visits
               </span>
             )}
           </div>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Eye className="w-3 h-3" />
+          <div className="text-muted-foreground flex items-center gap-2 text-sm">
+            <Eye className="h-3 w-3" />
             <time>{formatTime(footprint.lastVisitAt)}</time>
           </div>
         </div>
         <button
           onClick={onDelete}
-          className="p-2 rounded-lg hover:bg-muted transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center text-muted-foreground hover:text-foreground"
+          className="hover:bg-muted text-muted-foreground hover:text-foreground flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 transition-colors"
           title="Remove footprint"
         >
-          <X className="w-4 h-4" />
+          <X className="h-4 w-4" />
         </button>
       </div>
     </div>
@@ -64,4 +66,3 @@ const FootprintCard: React.FC<FootprintCardProps> = ({
 }
 
 export default FootprintCard
-

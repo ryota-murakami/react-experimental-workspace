@@ -1,5 +1,5 @@
 import { BookOpen, Users, UserPlus, MessageSquare, User } from 'lucide-react'
-import React from 'react'
+import type React from 'react'
 
 import { cn } from '@/lib/utils'
 
@@ -11,16 +11,23 @@ interface TabNavigationProps {
 }
 
 const tabs: Array<{ id: Tab; label: string; icon: React.ReactNode }> = [
-  { id: 'diary', label: 'Diary', icon: <BookOpen className="w-5 h-5" /> },
-  { id: 'community', label: 'Community', icon: <Users className="w-5 h-5" /> },
-  { id: 'mymixi', label: 'MyMixi', icon: <UserPlus className="w-5 h-5" /> },
-  { id: 'messages', label: 'Messages', icon: <MessageSquare className="w-5 h-5" /> },
-  { id: 'profile', label: 'Profile', icon: <User className="w-5 h-5" /> },
+  { id: 'diary', label: 'Diary', icon: <BookOpen className="h-5 w-5" /> },
+  { id: 'community', label: 'Community', icon: <Users className="h-5 w-5" /> },
+  { id: 'mymixi', label: 'MyMixi', icon: <UserPlus className="h-5 w-5" /> },
+  {
+    id: 'messages',
+    label: 'Messages',
+    icon: <MessageSquare className="h-5 w-5" />,
+  },
+  { id: 'profile', label: 'Profile', icon: <User className="h-5 w-5" /> },
 ]
 
-const TabNavigation: React.FC<TabNavigationProps> = ({ activeTab, onTabChange }) => {
+const TabNavigation: React.FC<TabNavigationProps> = ({
+  activeTab,
+  onTabChange,
+}) => {
   return (
-    <nav className="border-b border-border bg-card">
+    <nav className="border-border bg-card border-b">
       <div className="container mx-auto px-4">
         <div className="flex gap-1 overflow-x-auto">
           {tabs.map((tab) => (
@@ -28,10 +35,10 @@ const TabNavigation: React.FC<TabNavigationProps> = ({ activeTab, onTabChange })
               key={tab.id}
               onClick={() => onTabChange(tab.id)}
               className={cn(
-                'flex items-center gap-2 px-6 py-4 text-sm font-medium transition-colors min-h-[44px] border-b-2',
+                'flex min-h-[44px] items-center gap-2 border-b-2 px-6 py-4 text-sm font-medium transition-colors',
                 activeTab === tab.id
                   ? 'border-primary text-primary'
-                  : 'border-transparent text-muted-foreground hover:text-foreground hover:border-muted'
+                  : 'text-muted-foreground hover:text-foreground hover:border-muted border-transparent',
               )}
             >
               {tab.icon}
@@ -45,4 +52,3 @@ const TabNavigation: React.FC<TabNavigationProps> = ({ activeTab, onTabChange })
 }
 
 export default TabNavigation
-

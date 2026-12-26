@@ -1,5 +1,5 @@
 import { DevTool } from '@hookform/devtools'
-import React from 'react'
+import type React from 'react'
 import { useForm } from 'react-hook-form'
 
 import Header from '@/components/Header'

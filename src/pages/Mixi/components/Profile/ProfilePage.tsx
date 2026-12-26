@@ -1,6 +1,6 @@
-
 import { User } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import FootprintList from '../Footprint/FootprintList'
 import type { Footprint, FootprintSettings } from '../Footprint/types'
@@ -36,7 +36,7 @@ const ProfilePage: React.FC<ProfilePageProps> = ({
   }
 
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-8">
+    <div className="mx-auto w-full max-w-4xl space-y-8">
       {/* Profile Section */}
       {isEditing ? (
         <ProfileEditor
@@ -50,9 +50,9 @@ const ProfilePage: React.FC<ProfilePageProps> = ({
 
       {/* Footprints Section */}
       <div>
-        <div className="flex items-center gap-2 mb-4">
-          <User className="w-5 h-5 text-muted-foreground" />
-          <h3 className="text-xl font-semibold text-foreground">Footprints</h3>
+        <div className="mb-4 flex items-center gap-2">
+          <User className="text-muted-foreground h-5 w-5" />
+          <h3 className="text-foreground text-xl font-semibold">Footprints</h3>
         </div>
         <FootprintList
           footprints={footprints}
@@ -67,4 +67,3 @@ const ProfilePage: React.FC<ProfilePageProps> = ({
 }
 
 export default ProfilePage
-

@@ -1,5 +1,6 @@
 import { UserPlus, Inbox, Send } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import FriendCard from './FriendCard'
 import type { FriendRequest } from './types'
@@ -24,10 +25,10 @@ const FriendRequestList: React.FC<FriendRequestListProps> = ({
 
   if (requests.length === 0) {
     return (
-      <div className="text-center py-12 text-muted-foreground">
-        <UserPlus className="w-12 h-12 mx-auto mb-4 opacity-50" />
+      <div className="text-muted-foreground py-12 text-center">
+        <UserPlus className="mx-auto mb-4 h-12 w-12 opacity-50" />
         <p className="text-lg">No pending requests</p>
-        <p className="text-sm mt-2">Friend requests will appear here</p>
+        <p className="mt-2 text-sm">Friend requests will appear here</p>
       </div>
     )
   }
@@ -35,33 +36,33 @@ const FriendRequestList: React.FC<FriendRequestListProps> = ({
   return (
     <div className="space-y-4">
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-border">
+      <div className="border-border flex gap-2 border-b">
         <button
           onClick={() => setActiveTab('received')}
-          className={`px-4 py-2 text-sm font-medium transition-colors min-h-[44px] border-b-2 ${
+          className={`min-h-[44px] border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
             activeTab === 'received'
               ? 'border-primary text-primary'
-              : 'border-transparent text-muted-foreground hover:text-foreground'
+              : 'text-muted-foreground hover:text-foreground border-transparent'
           }`}
         >
-          <Inbox className="w-4 h-4 inline mr-2" />
+          <Inbox className="mr-2 inline h-4 w-4" />
           Received ({receivedRequests.length})
         </button>
         <button
           onClick={() => setActiveTab('sent')}
-          className={`px-4 py-2 text-sm font-medium transition-colors min-h-[44px] border-b-2 ${
+          className={`min-h-[44px] border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
             activeTab === 'sent'
               ? 'border-primary text-primary'
-              : 'border-transparent text-muted-foreground hover:text-foreground'
+              : 'text-muted-foreground hover:text-foreground border-transparent'
           }`}
         >
-          <Send className="w-4 h-4 inline mr-2" />
+          <Send className="mr-2 inline h-4 w-4" />
           Sent ({sentRequests.length})
         </button>
       </div>
 
       {/* Requests List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {activeTab === 'received' &&
           receivedRequests.map((request) => (
             <FriendCard
@@ -85,4 +86,3 @@ const FriendRequestList: React.FC<FriendRequestListProps> = ({
 }
 
 export default FriendRequestList
-

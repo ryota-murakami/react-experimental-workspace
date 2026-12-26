@@ -1,6 +1,6 @@
-
 import { Users, UserPlus, Inbox } from 'lucide-react'
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 
 import FriendList from './FriendList'
 import FriendRequestList from './FriendRequestList'
@@ -15,7 +15,9 @@ interface MyMixiProps {
   onRejectRequest: (requestId: string) => void
   onCancelRequest: (requestId: string) => void
   onAddFriend: (userId: string) => void
-  searchUsers: (query: string) => Promise<{ users: (User & { friendStatus: FriendStatus })[] }>
+  searchUsers: (
+    query: string,
+  ) => Promise<{ users: (User & { friendStatus: FriendStatus })[] }>
 }
 
 type Tab = 'friends' | 'requests' | 'search'
@@ -32,42 +34,58 @@ const MyMixi: React.FC<MyMixiProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<Tab>('friends')
 
-  const tabs: Array<{ id: Tab; label: string; icon: React.ReactNode; count?: number }> = [
-    { id: 'friends', label: 'Friends', icon: <Users className="w-5 h-5" />, count: friends.length },
+  const tabs: Array<{
+    id: Tab
+    label: string
+    icon: React.ReactNode
+    count?: number
+  }> = [
+    {
+      id: 'friends',
+      label: 'Friends',
+      icon: <Users className="h-5 w-5" />,
+      count: friends.length,
+    },
     {
       id: 'requests',
       label: 'Requests',
-      icon: <Inbox className="w-5 h-5" />,
+      icon: <Inbox className="h-5 w-5" />,
       count: friendRequests.length,
     },
-    { id: 'search', label: 'Find Friends', icon: <UserPlus className="w-5 h-5" /> },
+    {
+      id: 'search',
+      label: 'Find Friends',
+      icon: <UserPlus className="h-5 w-5" />,
+    },
   ]
 
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-6">
+    <div className="mx-auto w-full max-w-4xl space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-foreground">MyMixi</h2>
-        <p className="text-sm text-muted-foreground mt-1">Manage your friends and connections</p>
+        <h2 className="text-foreground text-2xl font-bold">MyMixi</h2>
+        <p className="text-muted-foreground mt-1 text-sm">
+          Manage your friends and connections
+        </p>
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-border">
+      <div className="border-border border-b">
         <div className="flex gap-1">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-6 py-4 text-sm font-medium transition-colors min-h-[44px] border-b-2 ${
+              className={`flex min-h-[44px] items-center gap-2 border-b-2 px-6 py-4 text-sm font-medium transition-colors ${
                 activeTab === tab.id
                   ? 'border-primary text-primary'
-                  : 'border-transparent text-muted-foreground hover:text-foreground hover:border-muted'
+                  : 'text-muted-foreground hover:text-foreground hover:border-muted border-transparent'
               }`}
             >
               {tab.icon}
               <span>{tab.label}</span>
               {tab.count !== undefined && tab.count > 0 && (
-                <span className="bg-primary/10 text-primary px-2 py-0.5 rounded-full text-xs">
+                <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs">
                   {tab.count}
                 </span>
               )}
@@ -102,4 +120,3 @@ const MyMixi: React.FC<MyMixiProps> = ({
 }
 
 export default MyMixi
-
